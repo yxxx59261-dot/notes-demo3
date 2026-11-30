@@ -3964,7 +3964,7 @@ body { background:rgb(242,241,246); overflow:hidden }
   accessoryOverlay.setAttribute('role','dialog');accessoryOverlay.setAttribute('aria-label','配件耗材');
   accessoryOverlay.setAttribute('aria-modal','true');accessoryOverlay.setAttribute('aria-hidden','true');accessoryOverlay.inert=true;
   const refillIcon='<svg class="accessory-row-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.2 14.9 8.7-8.7 2.1 2.1-8.7 8.7-3 .7.9-2.8Z" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/><path d="m11.7 6.1 2.2 2.2M5.1 16.3l1.8-.5" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>';
-  const accessoryChevron='<img class="accessory-row-arrow" src="./assets/arrow-right-final.svg" width="16" height="16" alt="" aria-hidden="true">';
+  const accessoryChevron='<svg class="accessory-row-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m6 3 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   accessoryOverlay.innerHTML=`
     <div class="accessory-card" tabindex="-1">
       <div class="accessory-card-heading">
@@ -4013,7 +4013,7 @@ body { background:rgb(242,241,246); overflow:hidden }
     <button type="button" class="accessory-detail-reset">已更换（重置时长）</button>
     <div class="accessory-reset-confirm" data-open="false" aria-hidden="true" inert>
       <section class="accessory-reset-dialog accessory-detail-reset-dialog" role="alertdialog" aria-modal="true" aria-labelledby="accessory-reset-title" aria-describedby="accessory-reset-copy">
-        <img class="accessory-reset-dialog-visual" src="./asset/group-1462-reference.svg" alt="" aria-hidden="true">
+        <img class="accessory-reset-dialog-visual" src="./assets/x5-accessory-illustration.png" alt="" aria-hidden="true">
         <div class="accessory-reset-dialog-title" id="accessory-reset-title">提示</div>
         <p class="accessory-reset-dialog-copy" id="accessory-reset-copy">确定已更换新笔芯？</p>
         <div class="accessory-reset-dialog-actions"><button type="button" class="accessory-reset-cancel">取消</button><button type="button" class="accessory-reset-accept">确认</button></div>
@@ -4480,8 +4480,8 @@ body { background:rgb(242,241,246); overflow:hidden }
  const backButton='<button class="accessory-nav-back" type="button" aria-label="返回"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.5 3.5-6 6.5 6 6.5"/></svg></button>';
  const penIcon='<svg class="accessory-row-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="4" y="2.5" width="12" height="15" rx="2" stroke="currentColor" stroke-width="1.4"/><path d="M7 5.5h6M7 9h6M7 12.5h3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
  const caseIcon='<svg class="accessory-row-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 6.5h14v9.2a1.8 1.8 0 0 1-1.8 1.8H4.8A1.8 1.8 0 0 1 3 15.7V6.5Z" stroke="currentColor" stroke-width="1.4"/><path d="M7 6.5V4.8A1.8 1.8 0 0 1 8.8 3h2.4A1.8 1.8 0 0 1 13 4.8v1.7M3 10h14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
- const arrowIcon='<img class="accessory-item-chevron" src="./assets/arrow-right-final.svg" width="16" height="16" alt="" aria-hidden="true">';
- const buyArrowIcon='<img src="./assets/arrow-right-final.svg" width="16" height="16" alt="" aria-hidden="true">';
+ const arrowIcon='<svg class="accessory-item-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m6 3 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+ const buyArrowIcon='<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m6 3 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
  accessoryPage.innerHTML=
   '<section class="accessory-screen accessory-screen-3" aria-label="配件3" aria-hidden="true" inert>'+status+'<header class="accessory-nav">'+backButton+'<span class="accessory-nav-title">配件耗材</span></header>'+
    '<main class="accessory-list-scroll"><section class="accessory-category"><h2 class="accessory-category-title">笔芯</h2><div class="accessory-group">'+
@@ -4489,11 +4489,11 @@ body { background:rgb(242,241,246); overflow:hidden }
     '<button class="accessory-item accessory-a3-item" type="button" data-open="7" aria-label="打开A3电磁笔笔芯详情"><span class="accessory-item-heading">'+penIcon+'<span class="accessory-item-name">A3电磁笔笔芯</span>'+arrowIcon+'</span><span class="accessory-item-caption is-low">预估还可使用0个月</span><span class="accessory-progress"><span class="accessory-progress-fill is-low"></span></span></button>'+
    '</div></section><section class="accessory-category"><h2 class="accessory-category-title">皮套</h2><div class="accessory-group"><div class="accessory-item"><div class="accessory-item-heading">'+caseIcon+'<span class="accessory-item-name">A3办公本皮套</span>'+arrowIcon+'</div><span class="accessory-item-caption">预估还可使用2000小时</span><div class="accessory-progress"><div class="accessory-progress-fill" style="width:96%"></div></div></div></div></section></main></section>'+
   '<section class="accessory-screen accessory-screen-7" aria-label="配件7" aria-hidden="true" inert>'+status+'<header class="accessory-nav">'+backButton+'<span class="accessory-nav-title"></span><button class="accessory-buy-link" type="button">前往购买'+buyArrowIcon+'</button></header>'+
-   '<main class="accessory-detail-scroll"><div class="accessory-detail-figure"><img src="./assets/accessory-group-1118.svg" width="182" height="148" alt="X5电磁笔笔芯插画"><div class="accessory-detail-product">X5电磁笔笔芯</div></div>'+
+   '<main class="accessory-detail-scroll"><div class="accessory-detail-figure"><img src="./assets/x5-accessory-illustration.png" width="182" height="148" alt="X5电磁笔笔芯插画"><div class="accessory-detail-product">X5电磁笔笔芯</div></div>'+
     '<div class="accessory-usage"><div class="accessory-usage-cell"><span class="accessory-usage-label">已书写</span><span class="accessory-usage-value" data-used-months>0个月</span></div><div class="accessory-usage-cell"><span class="accessory-usage-label">剩余</span><span class="accessory-usage-value" data-left-months>3个月</span></div></div>'+
     '<div class="accessory-detail-copy"><p>电磁笔笔尖由耐磨树脂材质组成，可稳定识别书写轨迹。随着书写时长增加，笔尖会逐步磨损，降低圈选、书写识别精度。</p><p>建议累计使用120小时左右或笔尖磨损较重的时候更换新笔尖。</p></div>'+
     '<button class="accessory-replace" type="button">已更换（重置时长）</button></main>'+
-    '<div class="accessory-reset-confirm" data-open="false" aria-hidden="true" inert><section class="accessory-reset-dialog accessory-detail-reset-dialog" role="alertdialog" aria-modal="true" aria-labelledby="detail-reset-title" aria-describedby="detail-reset-copy"><img class="accessory-reset-dialog-visual" src="./asset/group-1462-reference.svg" alt="" aria-hidden="true"><div class="accessory-reset-dialog-title" id="detail-reset-title">提示</div><p class="accessory-reset-dialog-copy" id="detail-reset-copy">确定已更换新笔芯？</p><div class="accessory-reset-dialog-actions"><button type="button" class="accessory-reset-cancel">取消</button><button type="button" class="accessory-reset-accept">确认</button></div></section></div></section>';
+    '<div class="accessory-reset-confirm" data-open="false" aria-hidden="true" inert><section class="accessory-reset-dialog accessory-detail-reset-dialog" role="alertdialog" aria-modal="true" aria-labelledby="detail-reset-title" aria-describedby="detail-reset-copy"><img class="accessory-reset-dialog-visual" src="./assets/x5-accessory-illustration.png" alt="" aria-hidden="true"><div class="accessory-reset-dialog-title" id="detail-reset-title">提示</div><p class="accessory-reset-dialog-copy" id="detail-reset-copy">确定已更换新笔芯？</p><div class="accessory-reset-dialog-actions"><button type="button" class="accessory-reset-cancel">取消</button><button type="button" class="accessory-reset-accept">确认</button></div></section></div></section>';
  app.append(accessoryPage);
  const listScreen=accessoryPage.querySelector('.accessory-screen-3');
  const detailScreen=accessoryPage.querySelector('.accessory-screen-7');
