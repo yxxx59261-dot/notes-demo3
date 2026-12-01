@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1100" viewBox="0 0 1600 1100">
+  <rect width="1600" height="1100" fill="#fbfcfd"/>
+  <style>
+    .cn{font-family:'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif}
+    .outer{fill:#fff;stroke:#30363d;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+    .line{fill:none;stroke:#4a535d;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+    .thin{fill:none;stroke:#8b96a1;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+    .dash{fill:none;stroke:#aeb9c3;stroke-width:2;stroke-dasharray:8 10}
+    .label{fill:#3d4650;font-size:26;font-weight:600}
+    .small{fill:#8995a0;font-size:18}
+  </style>
+
+  <text x="104" y="120" class="cn" font-size="36" font-weight="700" fill="#252c34">电磁笔芯 · 纯线稿结构图</text>
+  <text x="106" y="158" font-family="Arial,Helvetica,sans-serif" font-size="18" fill="#8a96a3" letter-spacing="3">EMR REFILL / GROOVED MATTE TIP</text>
+  <path d="M104 188H1494" stroke="#dce2e9" stroke-width="2"/>
+
+  <!-- Longitudinal line drawing of the refill, using the supplied photo silhouette. -->
+  <g transform="translate(165 370)">
+    <!-- insertion stem -->
+    <path d="M0 46H105V74H0Z" class="outer"/>
+    <path d="M14 53H91M14 67H91" class="thin"/>
+
+    <!-- broad upper body: rounded shoulder, nearly cylindrical sides, then a short neck -->
+    <path d="M105 24H300Q326 24 346 41Q358 50 358 60Q358 70 346 79Q326 96 300 96H105Z" class="outer"/>
+    <path d="M119 34H294Q316 34 331 46M119 86H294Q316 86 331 74" class="thin"/>
+    <path d="M151 25V95M177 24V96M203 24V96" class="thin" opacity=".75"/>
+
+    <!-- narrow collar and groove visible on the real refill -->
+    <path d="M358 43H421V77H358Z" class="outer"/>
+    <path d="M358 51H421M358 69H421" class="thin"/>
+    <path d="M372 43V77M405 43V77" class="thin"/>
+
+    <!-- lower rounded cone / matte writing end -->
+    <path d="M421 28H470Q512 28 553 60Q512 92 470 92H421Z" class="outer"/>
+    <path d="M435 39H468Q508 39 540 60M435 81H468Q508 81 540 60" class="thin"/>
+    <path d="M449 29V91" class="thin"/>
+    <path d="M553 52Q566 60 553 68" class="line"/>
+
+    <!-- centerline and insertion direction -->
+    <path d="M-20 60H585" class="dash"/>
+    <path d="M-38 60H-88" stroke="#6598a6" stroke-width="4" stroke-linecap="round"/>
+    <path d="M-72 45L-88 60L-72 75" fill="none" stroke="#6598a6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <g class="cn">
+    <text x="190" y="310" class="label">插入端</text><path d="M246 320V405" class="thin"/>
+    <text x="470" y="310" class="label">粗圆台主体</text><path d="M560 320V390" class="thin"/>
+    <text x="790" y="310" class="label">窄颈凹槽</text><path d="M860 320V412" class="thin"/>
+    <text x="1010" y="310" class="label">圆锥形磨砂笔尖</text><path d="M1130 320V412" class="thin"/>
+  </g>
+
+  <!-- enlarged end detail -->
+  <rect x="108" y="610" width="1384" height="340" rx="18" fill="#fff" stroke="#dfe5eb" stroke-width="2"/>
+  <circle cx="168" cy="668" r="20" fill="#e8eff2"/><text x="168" y="675" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#5f8997" text-anchor="middle" font-weight="700">A</text>
+  <text x="204" y="676" class="cn" font-size="24" fill="#515b65" font-weight="600">笔芯外轮廓放大</text>
+
+  <g transform="translate(265 760) scale(1.55)">
+    <path d="M0 46H105V74H0Z" class="outer"/>
+    <path d="M14 53H91M14 67H91" class="thin"/>
+    <path d="M105 24H300Q326 24 346 41Q358 50 358 60Q358 70 346 79Q326 96 300 96H105Z" class="outer"/>
+    <path d="M119 34H294Q316 34 331 46M119 86H294Q316 86 331 74" class="thin"/>
+    <path d="M151 25V95M177 24V96M203 24V96" class="thin" opacity=".75"/>
+    <path d="M358 43H421V77H358Z" class="outer"/><path d="M358 51H421M358 69H421" class="thin"/><path d="M372 43V77M405 43V77" class="thin"/>
+    <path d="M421 28H470Q512 28 553 60Q512 92 470 92H421Z" class="outer"/><path d="M435 39H468Q508 39 540 60M435 81H468Q508 81 540 60" class="thin"/><path d="M449 29V91M553 52Q566 60 553 68" class="line"/>
+  </g>
+
+  <text x="270" y="918" class="cn small">轴向插入</text><text x="690" y="918" class="cn small">磨砂主体</text><text x="1020" y="918" class="cn small">凹槽定位</text><text x="1280" y="918" class="cn small">圆锥端</text>
+  <text x="108" y="1010" class="cn" font-size="17" fill="#9ca6b1">按你提供的笔芯实物照片提炼外轮廓；此图只表现可见结构，不推测内部尺寸。</text>
+</svg>

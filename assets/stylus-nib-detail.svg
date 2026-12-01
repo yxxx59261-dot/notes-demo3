@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="2600" viewBox="0 0 1200 2600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f9fafc"/>
+      <stop offset=".55" stop-color="#f2f4f8"/>
+      <stop offset="1" stop-color="#e9edf4"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="42%" r="62%">
+      <stop offset="0" stop-color="#fff" stop-opacity=".94"/>
+      <stop offset=".6" stop-color="#edf2f7" stop-opacity=".58"/>
+      <stop offset="1" stop-color="#dde4ed" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0a0c0f"/>
+      <stop offset=".10" stop-color="#23272d"/>
+      <stop offset=".26" stop-color="#3b4148"/>
+      <stop offset=".42" stop-color="#20242a"/>
+      <stop offset=".70" stop-color="#111418"/>
+      <stop offset=".91" stop-color="#30353b"/>
+      <stop offset="1" stop-color="#090b0e"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#15191d"/>
+      <stop offset=".32" stop-color="#5b6168"/>
+      <stop offset=".58" stop-color="#25292e"/>
+      <stop offset="1" stop-color="#06090c"/>
+    </linearGradient>
+    <linearGradient id="tip" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#161a1e"/>
+      <stop offset=".38" stop-color="#444b51"/>
+      <stop offset=".62" stop-color="#1f2529"/>
+      <stop offset="1" stop-color="#080b0e"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#fff" stop-opacity=".88"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="softShadow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="28"/>
+    </filter>
+    <filter id="smallShadow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+    <pattern id="dots" width="27" height="27" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1.5" fill="#cbd4e0" opacity=".36"/>
+    </pattern>
+    <style>
+      .cn{font-family:'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif}
+      .en{font-family:Arial,Helvetica,sans-serif}
+      .ink{fill:#18212a}.muted{fill:#88929d}.soft{fill:#67727e}
+    </style>
+  </defs>
+
+  <rect width="1200" height="2600" fill="url(#bg)"/>
+  <rect width="1200" height="2600" fill="url(#dots)" opacity=".42"/>
+  <ellipse cx="665" cy="1010" rx="565" ry="690" fill="url(#halo)"/>
+
+  <!-- Quiet, phone-like header borrowed from the reference composition. -->
+  <g class="ink">
+    <path d="M103 91l-20 20 20 20" fill="none" stroke="#1e2932" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="600" y="123" text-anchor="middle" class="cn" font-size="38" font-weight="600" letter-spacing="3">灵动笔笔尖</text>
+  </g>
+  <circle cx="1091" cy="109" r="5" fill="#96a1ac"/>
+  <circle cx="1112" cy="109" r="5" fill="#96a1ac"/>
+
+  <text x="94" y="230" class="en" font-size="24" font-weight="700" fill="#72818e" letter-spacing="7">PRODUCT DETAIL / 01</text>
+  <text x="91" y="316" class="cn ink" font-size="69" font-weight="650">每一笔，都精准落下</text>
+  <text x="95" y="374" class="cn soft" font-size="29" letter-spacing="1.5">细腻触感，稳定捕捉书写轨迹</text>
+
+  <!-- Fine engineering lines around the hero. -->
+  <g fill="none" stroke="#c7d0da" opacity=".75">
+    <circle cx="600" cy="985" r="396" stroke-width="1.7" stroke-dasharray="5 13"/>
+    <circle cx="600" cy="985" r="336" stroke-width="1"/>
+    <path d="M210 984H1000M600 597V1373" stroke-width="1" stroke-dasharray="4 14"/>
+    <path d="M249 719h137M827 1237h137" stroke-width="2"/>
+  </g>
+  <g fill="#b9c5cf">
+    <circle cx="600" cy="589" r="5"/><circle cx="996" cy="985" r="5"/>
+    <circle cx="600" cy="1381" r="5"/><circle cx="204" cy="985" r="5"/>
+  </g>
+
+  <!-- Diagonal product shadow and stylus, built as an original precision vector illustration. -->
+  <g transform="translate(611 988) rotate(21)">
+    <ellipse cx="41" cy="32" rx="77" ry="490" fill="#8a98a8" opacity=".24" filter="url(#softShadow)"/>
+    <ellipse cx="5" cy="-367" rx="46" ry="17" fill="#11161b" opacity=".38" filter="url(#smallShadow)"/>
+    <path d="M-39-410Q-39-434-25-442Q0-451 25-442Q39-434 39-410V312Q39 327 28 341L18 356H-18L-28 341Q-39 327-39 312Z" fill="url(#pen)" stroke="#080b0f" stroke-width="2"/>
+    <path d="M-38-409Q-38-437-18-441H18Q38-437 38-409" fill="none" stroke="#828a90" stroke-width="2" opacity=".75"/>
+    <path d="M-34-430Q-19-444 12-440" fill="none" stroke="#c0c5c9" stroke-width="1.5" opacity=".35"/>
+    <path d="M-27-399V299" stroke="#798188" stroke-width="3" opacity=".37"/>
+    <path d="M-22-396V309" stroke="#d3d9dd" stroke-width="1.6" opacity=".3"/>
+    <path d="M20-395V306" stroke="#000" stroke-width="5" opacity=".5"/>
+    <path d="M28-394V299" stroke="#8c959b" stroke-width="1.5" opacity=".24"/>
+    <path d="M-39 234H39" stroke="#000" stroke-width="3" opacity=".5"/>
+    <path d="M-39 239H39" stroke="#9da5aa" stroke-width="1.3" opacity=".43"/>
+    <path d="M-35 315Q0 331 35 315" fill="none" stroke="#080b0e" stroke-width="3"/>
+    <path d="M-28 341Q0 354 28 341L18 356H-18Z" fill="url(#edge)"/>
+    <path d="M-18 356H18L15 379H-15Z" fill="#11161a" stroke="#030506" stroke-width="2"/>
+    <path d="M-15 376H15L12 395H-12Z" fill="#343a40" stroke="#080a0d" stroke-width="2"/>
+    <path d="M-12 392Q-10 412-7 432L-2 458Q0 469 0 474Q0 469 2 458L7 432Q10 412 12 392Z" fill="url(#tip)" stroke="#070a0d" stroke-width="2"/>
+    <path d="M-5 398Q-4 439 0 459" fill="none" stroke="#879197" stroke-width="1.3" opacity=".44"/>
+    <circle cx="0" cy="463" r="2.2" fill="#15191c"/>
+    <path d="M-6-380V270" stroke="url(#shine)" stroke-width="2" opacity=".55"/>
+    <text x="0" y="8" transform="rotate(-90)" class="en" font-size="14" letter-spacing="5" fill="#c7cdd0" opacity=".64" text-anchor="middle">LING DONG PEN</text>
+  </g>
+
+  <!-- Two restrained feature callouts. -->
+  <g>
+    <circle cx="293" cy="1287" r="7" fill="#6598a6"/>
+    <path d="M293 1287H154V1357" fill="none" stroke="#91a9b5" stroke-width="2"/>
+    <text x="151" y="1408" class="cn ink" font-size="27" font-weight="600">精细锥形笔尖</text>
+    <text x="151" y="1450" class="cn muted" font-size="22">顺滑落笔 · 灵敏识别</text>
+    <circle cx="845" cy="677" r="7" fill="#6598a6"/>
+    <path d="M845 677H1019V611" fill="none" stroke="#91a9b5" stroke-width="2"/>
+    <text x="1015" y="569" class="cn ink" font-size="27" font-weight="600" text-anchor="end">一体式笔身</text>
+    <text x="1015" y="610" class="cn muted" font-size="22" text-anchor="end">深色哑光质感</text>
+  </g>
+
+  <path d="M80 1550H1120" stroke="#d8dfe7" stroke-width="2"/>
+  <text x="91" y="1643" class="cn ink" font-size="37" font-weight="630">为持续精准书写而设计</text>
+  <text x="93" y="1695" class="cn soft" font-size="25">贴合纸面轨迹的笔尖，细节见于每一次圈选与记录。</text>
+
+  <g transform="translate(84 1753)">
+    <rect width="1032" height="340" rx="30" fill="#fff" stroke="#e3e8ee" stroke-width="2"/>
+    <path d="M515 54V286" stroke="#e0e6ec" stroke-width="2"/>
+    <circle cx="251" cy="107" r="35" fill="#e9f2f4"/>
+    <path d="M235 107l11 11 21-24" fill="none" stroke="#4c8b99" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="779" cy="107" r="35" fill="#eef0f6"/>
+    <path d="M779 84v25l16 12" fill="none" stroke="#6d7e9d" stroke-width="4" stroke-linecap="round"/>
+    <text x="251" y="196" class="cn ink" font-size="38" font-weight="650" text-anchor="middle">耐磨树脂</text>
+    <text x="251" y="246" class="cn muted" font-size="24" text-anchor="middle">细腻、稳固的书写接触</text>
+    <text x="779" y="196" class="cn ink" font-size="38" font-weight="650" text-anchor="middle">约 40 小时</text>
+    <text x="779" y="246" class="cn muted" font-size="24" text-anchor="middle">建议累计使用后检查笔尖</text>
+  </g>
+
+  <g class="cn">
+    <text x="94" y="2184" class="ink" font-size="32" font-weight="620">笔尖保养提示</text>
+    <text x="94" y="2243" class="soft" font-size="26">日常轻力度书写，减少不必要的摩擦损耗。</text>
+    <text x="94" y="2292" class="soft" font-size="26">识别卡顿或笔尖明显磨损时，及时更换新笔尖。</text>
+  </g>
+
+  <rect x="82" y="2398" width="1036" height="116" rx="58" fill="#fff" stroke="#e0e6ec" stroke-width="2"/>
+  <text x="600" y="2473" class="cn ink" font-size="31" font-weight="600" text-anchor="middle">了解笔尖更换方式</text>
+  <path d="M1033 2456h23m-10-10 10 10-10 10" stroke="#394750" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <rect x="503" y="2554" width="194" height="8" rx="4" fill="#202a33" opacity=".76"/>
+</svg>

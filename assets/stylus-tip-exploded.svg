@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1100" viewBox="0 0 1600 1100">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fafbfe"/>
+      <stop offset="1" stop-color="#f2f4f8"/>
+    </linearGradient>
+    <linearGradient id="barrel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f9fafc"/>
+      <stop offset=".25" stop-color="#e5e9ee"/>
+      <stop offset=".58" stop-color="#f8f9fb"/>
+      <stop offset="1" stop-color="#dfe4e9"/>
+    </linearGradient>
+    <linearGradient id="nose" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f9fafb"/>
+      <stop offset=".53" stop-color="#e4e8ec"/>
+      <stop offset="1" stop-color="#f4f6f8"/>
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-200%" width="160%" height="500%"><feGaussianBlur stdDeviation="13"/></filter>
+    <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(34)">
+      <path d="M0 0V9" stroke="#b1b8c1" stroke-width="1"/>
+    </pattern>
+    <style>
+      .cn{font-family:'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif}
+      .edge{fill:none;stroke:#444b54;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+      .fine{fill:none;stroke:#838c97;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+      .guide{fill:none;stroke:#b8c2cd;stroke-width:1.4;stroke-dasharray:7 9}
+      .lab{fill:#424b54;font-size:25;font-weight:550}
+      .sub{fill:#8a95a1;font-size:18}
+    </style>
+  </defs>
+  <rect width="1600" height="1100" fill="url(#bg)"/>
+
+  <text x="104" y="126" class="cn" font-size="35" font-weight="650" fill="#252c34" letter-spacing="2">电磁笔 · 可更换笔尖</text>
+  <text x="106" y="164" font-family="Arial,Helvetica,sans-serif" font-size="18" fill="#8a96a3" letter-spacing="3">EMR STYLUS  /  REPLACEABLE TIP</text>
+  <path d="M104 195H1494" stroke="#dce2e9" stroke-width="2"/>
+
+  <!-- The entire pen remains long and slim, matching the supplied electromagnetic stylus. -->
+  <g transform="rotate(-9 800 455)">
+    <ellipse cx="804" cy="520" rx="659" ry="20" fill="#9fa9b5" opacity=".16" filter="url(#soft)"/>
+    <path d="M141 439Q123 439 119 456V488Q123 505 141 505H987Q1005 505 1021 496L1116 480Q1123 477 1123 472Q1123 467 1116 464L1021 448Q1005 439 987 439Z" fill="url(#barrel)" stroke="#454c54" stroke-width="3"/>
+    <path d="M139 444Q127 444 125 457V487Q127 500 139 500" class="fine"/>
+    <path d="M158 443V502M174 443V502" class="fine" opacity=".7"/>
+    <path d="M191 447H982Q1000 447 1016 454L1098 467" class="fine"/>
+    <path d="M191 497H982Q1000 497 1016 490L1098 477" class="fine"/>
+    <path d="M218 451H962" class="fine" opacity=".65"/>
+    <path d="M216 493H962" class="fine" opacity=".52"/>
+    <path d="M988 440V504M1004 443V501M1019 448V496" class="fine"/>
+    <path d="M1065 457L1065 487M1073 459L1073 485" class="fine" opacity=".75"/>
+    <path d="M1118 464Q1128 465 1128 472Q1128 479 1118 480" class="edge"/>
+    <ellipse cx="1124" cy="472" rx="5" ry="8" fill="#f5f7f9" stroke="#69717a" stroke-width="2"/>
+
+    <!-- Detached replacement tip: short pin, collar, and a fine rounded contact point. -->
+    <path d="M1245 467H1290V477H1245Z" fill="url(#nose)" stroke="#4c535c" stroke-width="2.5"/>
+    <path d="M1253 470H1285M1253 474H1285" class="fine"/>
+    <path d="M1290 459H1330Q1339 459 1346 464V480Q1339 485 1330 485H1290Z" fill="url(#nose)" stroke="#4c535c" stroke-width="2.5"/>
+    <path d="M1300 460V484M1313 459V485M1326 459V485" class="fine"/>
+    <path d="M1346 464Q1391 468 1442 471Q1453 472 1442 473Q1391 476 1346 480Z" fill="url(#nose)" stroke="#4c535c" stroke-width="2.5"/>
+    <path d="M1355 468Q1394 471 1436 472" class="fine"/>
+    <path d="M1355 477Q1394 473 1436 472" class="fine"/>
+    <circle cx="1445" cy="472" r="2.7" fill="#5d6570"/>
+    <path d="M1238 471H1163" stroke="#6598a6" stroke-width="3" stroke-linecap="round"/>
+    <path d="M1176 458l-13 13 13 13" fill="none" stroke="#6598a6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M1140 472H1463" class="guide" opacity=".75"/>
+  </g>
+
+  <!-- Labels for the full product view. -->
+  <g class="cn">
+    <text x="178" y="365" class="lab">细长笔身</text>
+    <path d="M300 376l60 165" class="fine"/>
+    <circle cx="360" cy="541" r="3.5" fill="#8995a0"/>
+    <text x="1049" y="341" class="lab">笔身端口</text>
+    <path d="M1126 353v49l-25 19" class="fine"/>
+    <circle cx="1101" cy="421" r="3.5" fill="#8995a0"/>
+    <text x="1310" y="587" class="lab">替换笔尖</text>
+    <path d="M1365 555l29-165" class="fine"/>
+    <circle cx="1394" cy="390" r="3.5" fill="#8995a0"/>
+  </g>
+
+  <!-- Magnified end detail, using only visible external geometry and an insertion pin. -->
+  <rect x="108" y="650" width="1384" height="324" rx="21" fill="#fff" opacity=".78" stroke="#dfe5eb" stroke-width="2"/>
+  <circle cx="168" cy="706" r="20" fill="#e8eff2"/>
+  <text x="168" y="713" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#5f8997" text-anchor="middle" font-weight="700">A</text>
+  <text x="204" y="714" class="cn" font-size="24" fill="#515b65" font-weight="600">笔尖连接局部放大</text>
+
+  <g transform="translate(0 20)">
+    <path d="M185 809H578Q604 809 626 819L701 846V882L626 909Q604 919 578 919H185" fill="url(#barrel)" stroke="#4c535b" stroke-width="3"/>
+    <path d="M197 819H574Q602 819 620 828L685 851" class="fine"/>
+    <path d="M197 909H574Q602 909 620 900L685 877" class="fine"/>
+    <path d="M582 812V916M604 817V911M630 821V907" class="fine"/>
+    <path d="M681 841H707V887H681Z" fill="url(#hatch)" stroke="#707883" stroke-width="2"/>
+    <path d="M707 847H754V881H707" class="edge"/>
+    <ellipse cx="752" cy="864" rx="10" ry="18" fill="#f7f9fa" stroke="#69727c" stroke-width="2"/>
+    <path d="M922 855H1004V873H922Z" fill="url(#nose)" stroke="#4c535b" stroke-width="3"/>
+    <path d="M930 859H995M930 869H995" class="fine"/>
+    <path d="M1004 835H1086Q1098 835 1108 844V884Q1098 893 1086 893H1004Z" fill="url(#nose)" stroke="#4c535b" stroke-width="3"/>
+    <path d="M1020 837V891M1040 835V893M1060 835V893" class="fine"/>
+    <path d="M1108 844Q1170 853 1300 861Q1314 864 1300 867Q1170 875 1108 884Z" fill="url(#nose)" stroke="#4c535b" stroke-width="3"/>
+    <path d="M1122 850Q1197 860 1292 864M1122 878Q1197 868 1292 864" class="fine"/>
+    <path d="M905 864H798" stroke="#6598a6" stroke-width="4" stroke-linecap="round"/>
+    <path d="M814 849l-16 15 16 15" fill="none" stroke="#6598a6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M757 864H922" class="guide"/>
+  </g>
+
+  <text x="478" y="1018" class="cn sub">笔身端口</text>
+  <text x="823" y="1018" class="cn sub">沿轴线插入</text>
+  <text x="1130" y="1018" class="cn sub">可更换笔尖</text>
+  <text x="108" y="1061" class="cn" font-size="17" fill="#9ca6b1">概念外观线稿；连接尺寸与内部构造请以实际产品为准。</text>
+</svg>
