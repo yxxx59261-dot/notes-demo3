@@ -57,6 +57,7 @@
 .n1-icon-9 { width: 20px; height: 20px; color: rgb(126, 168, 155); flex-shrink: 0; }
 .n1-tabs-1 { --tabs-content-height: 52px; width: 100%; height: calc(var(--tabs-content-height) + env(safe-area-inset-bottom)); position: relative; flex: 0 0 calc(var(--tabs-content-height) + env(safe-area-inset-bottom)); margin-bottom:20px; z-index: 12; transform:none; }
 .n1-layer-10 { position: absolute; left: 0%; right: 0%; top: var(--tabs-content-height); bottom: 0; height: env(safe-area-inset-bottom); background: #FFFFFF; z-index: 0; overflow: hidden }
+.n1-tabs-1::after { content:""; position:absolute; left:0; right:0; bottom:-20px; height:20px; background:#fff; z-index:1; pointer-events:none; }
 .n1-layer-10 img { display: none }
 .n1-icon-10 { color: #FFFFFF }
 .n1-surface-2 { width: 375px; height: var(--tabs-content-height); background: #FFFFFF; border-style: solid; border-color: #E6E6E6; border-top-width: 0.5px; border-bottom-width: 0px; border-right-width: 0px; border-left-width: 0px; position: absolute; left: 0%; right: 0%; top: 0; bottom: auto; z-index: 1 }
@@ -491,13 +492,12 @@ body { background:rgb(242,241,246); overflow:hidden }
 .accessory-reset-dialog-actions button { appearance:none; padding:0; border:0; border-radius:0 0 0 8px; background:#fff; cursor:pointer; }
 .accessory-reset-dialog-actions button+button { border-left:1px solid #e6e6e6; border-radius:0 0 8px 0; }
 .accessory-reset-dialog-actions button:first-child { border-radius:0 0 0 8px; }
-.accessory-detail-reset-dialog { background:transparent; box-shadow:none; }
-.accessory-reset-dialog-visual { position:absolute; z-index:0; left:-45px; top:-45px; width:410px; height:277px; pointer-events:none; }
-.accessory-detail-reset-dialog .accessory-reset-dialog-title,.accessory-detail-reset-dialog .accessory-reset-dialog-copy { opacity:0; }
-.accessory-detail-reset-dialog .accessory-reset-dialog-actions { top:131px; bottom:auto; height:56px; border:0; }
-.accessory-detail-reset-dialog .accessory-reset-dialog-actions button { position:absolute; top:0; width:160px; height:56px; opacity:0; background:transparent; }
-.accessory-detail-reset-dialog .accessory-reset-dialog-actions button:first-child { left:0; }
-.accessory-detail-reset-dialog .accessory-reset-dialog-actions button+button { left:160px; border:0; }
+.accessory-detail-reset-dialog { background:#fff; box-shadow:0 0 30px rgba(0,0,0,.1); }
+.accessory-detail-reset-dialog .accessory-reset-dialog-title,.accessory-detail-reset-dialog .accessory-reset-dialog-copy { opacity:1; }
+.accessory-detail-reset-dialog .accessory-reset-dialog-actions { top:auto; bottom:0; height:56px; border-top:1px solid #e6e6e6; }
+.accessory-detail-reset-dialog .accessory-reset-dialog-actions button { position:static; width:auto; height:auto; opacity:1; background:#fff; }
+.accessory-detail-reset-dialog .accessory-reset-dialog-actions button:first-child { left:auto; }
+.accessory-detail-reset-dialog .accessory-reset-dialog-actions button+button { left:auto; border-left:1px solid #e6e6e6; }
 .accessory-reset-dialog-actions button { display:flex; align-items:center; justify-content:center; color:#404040; font:500 16px/22px "PingFang SC",sans-serif; }
 .accessory-reset-dialog-actions button+button { border-left:1px solid #e6e6e6; color:#4169e1; }
 @media(prefers-reduced-motion:reduce) { .accessory-card,.accessory-overlay,.accessory-detail-page { transition:none !important; } }
@@ -709,14 +709,14 @@ body { background:rgb(242,241,246); overflow:hidden }
 #note-1[data-reference-page="schedule"] .reference-page-view,#note-1[data-reference-page="reading"] .reference-page-view { display:block; }
 .reference-page-view > img { display:block; width:100%; height:100%; object-fit:fill; clip-path:inset(0 0 calc(92px + env(safe-area-inset-bottom)) 0); }
 .reference-page-view .reference-page-tabs { position:absolute; left:0; right:0; bottom:20px; margin:0; width:100%; height:calc(52px + env(safe-area-inset-bottom)); z-index:2; background:#fff; }
-.reference-page-tabs .n1-layer-11 img,.reference-page-tabs .n1-layer-13 img,.reference-page-tabs .n1-layer-14 img,.reference-page-tabs .n1-layer-18 img { filter:grayscale(1) brightness(.58); }
 .n1-layer-14 img { width:20px; height:20px; object-fit:contain; transform:translate(-2px, 1px) scale(1.65); transform-origin:center; }
-.reference-page-tabs .n1-layer-14 img { filter:grayscale(1) brightness(.58); }
+.reference-page-tabs .n1-layer-11 img,.reference-page-tabs .n1-layer-13 img,.reference-page-tabs .n1-layer-14 img,.reference-page-tabs .n1-layer-18 img { display:block; width:20px; height:20px; object-fit:contain; transform:none; transform-origin:center; filter:grayscale(1) brightness(.58); }
+.reference-page-tabs .n1-layer-14 img { transform:translate(-2px, 1px) scale(1.65); }
+.reference-page-tabs .n1-layer-11 img { filter:none; opacity:1; }
+.reference-page-tabs .n1-layer-11 .n1-text-6,.reference-page-tabs .n1-layer-18 .n1-text-7 { color:#595959; }
+.reference-page-tabs .n1-layer-13 .n1-text-7,.reference-page-tabs .n1-layer-14 .n1-text-7 { color:#595959; }
+.reference-page-tabs[data-active="schedule"] .n1-layer-13 img { filter:none; }
 .reference-page-tabs[data-active="reading"] .n1-layer-14 img { filter:brightness(0) saturate(100%) invert(39%) sepia(73%) saturate(1727%) hue-rotate(208deg) brightness(96%) contrast(91%); }
-.reference-page-tabs .n1-layer-11 img { filter:none; width:20px; height:20px; opacity:1; }
-.reference-page-tabs .n1-layer-11 .n1-text-6 { color:#595959; }
-.reference-page-tabs[data-active="schedule"] .n1-layer-13 img { display:block; position:relative; left:0; top:0; width:20px; height:20px; filter:none; }
-.reference-page-tabs[data-active="reading"] .n1-layer-14 img { display:block; position:relative; left:0; top:0; width:20px; height:20px; }
 .reference-page-tabs[data-active="schedule"] .n1-layer-13 .n1-text-7,.reference-page-tabs[data-active="reading"] .n1-layer-14 .n1-text-7 { color:#4169e1; }
 .reference-page-tab-hit { position:absolute; bottom:0; height:calc(104px + env(safe-area-inset-bottom)); border:0; padding:0; background:transparent; }
 .reference-page-tab-hit--notes { left:0; width:20%; }
@@ -792,11 +792,9 @@ body { background:rgb(242,241,246); overflow:hidden }
 /* Accessory screens follow the two selected product designs. */
 .accessory-page-view { position:absolute; inset:0; z-index:95; display:none; overflow:hidden; background:#f5f3f8; color:#4f4f4f; font-family:"PingFang SC",sans-serif; }
 #note-1[data-accessory-page="3"] .accessory-page-view,#note-1[data-accessory-page="7"] .accessory-page-view { display:block; }
+#note-1[data-accessory-page="3"] .accessory-detail-page,#note-1[data-accessory-page="7"] .accessory-detail-page { display:none; }
 .accessory-screen { position:absolute; inset:0; display:none; }
 #note-1[data-accessory-page="3"] .accessory-screen-3,#note-1[data-accessory-page="7"] .accessory-screen-7 { display:block; }
-.accessory-status { height:44px; padding:0 28px 0 31px; display:flex; align-items:center; justify-content:space-between; color:#111; font:600 15px/20px Arial,sans-serif; }
-.accessory-status-icons { display:flex; align-items:center; gap:5px; height:16px; }
-.accessory-status-icons svg { display:block; }
 .accessory-nav { height:44px; position:relative; display:flex; align-items:center; justify-content:center; color:#3d3d3d; }
 .accessory-nav-title { font-size:16px; line-height:22px; }
 .accessory-nav-back,.accessory-buy-link { position:absolute; top:50%; display:flex; align-items:center; justify-content:center; height:36px; padding:0; border:0; background:transparent; color:#404040; cursor:pointer; transform:translateY(-50%); }
@@ -804,7 +802,7 @@ body { background:rgb(242,241,246); overflow:hidden }
 .accessory-nav-back svg { width:20px; height:20px; }
 .accessory-buy-link { right:14px; gap:2px; color:#4169e1; font:16px/22px "PingFang SC",sans-serif; }
 .accessory-buy-link svg,.accessory-buy-link img { width:16px; height:16px; }
-.accessory-list-scroll { position:absolute; inset:88px 0 0; overflow:auto; padding:0 16px 24px; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
+.accessory-list-scroll { position:absolute; inset:44px 0 0; overflow:auto; padding:0 16px 24px; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
 .accessory-list-scroll::-webkit-scrollbar,.accessory-detail-scroll::-webkit-scrollbar { display:none; }
 .accessory-category { margin:0 0 16px; }
 .accessory-category-title { height:20px; margin:0 2px 8px; color:#999; font-size:14px; font-weight:400; line-height:20px; }
@@ -827,7 +825,7 @@ body { background:rgb(242,241,246); overflow:hidden }
 .accessory-progress-fill { display:block; height:100%; border-radius:inherit; background:#79c982; }
 .accessory-progress-fill.is-low { width:6px !important; background:#f69015; }
 .accessory-item:not([data-open]) { cursor:default; }
-.accessory-detail-scroll { position:absolute; inset:88px 0 0; overflow:auto; padding:0 16px 20px; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
+.accessory-detail-scroll { position:absolute; inset:44px 0 0; overflow:auto; padding:0 16px 20px; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
 .accessory-detail-figure { height:263px; padding-top:88px; display:flex; flex-direction:column; align-items:center; }
 .accessory-detail-figure img { display:block; width:182.17px; height:148.08px; max-width:none; flex:none; object-fit:contain; transform:translateX(-15.5px); }
 .accessory-detail-product { margin-top:1px; color:#4f4f4f; font-size:16px; line-height:22px; text-align:center; }
@@ -4048,7 +4046,6 @@ body { background:rgb(242,241,246); overflow:hidden }
     <button type="button" class="accessory-detail-reset">已更换（重置时长）</button>
     <div class="accessory-reset-confirm" data-open="false" aria-hidden="true" inert>
       <section class="accessory-reset-dialog accessory-detail-reset-dialog" role="alertdialog" aria-modal="true" aria-labelledby="accessory-reset-title" aria-describedby="accessory-reset-copy">
-        <img class="accessory-reset-dialog-visual" src="./assets/group-1462.svg" alt="" aria-hidden="true">
         <div class="accessory-reset-dialog-title" id="accessory-reset-title">提示</div>
         <p class="accessory-reset-dialog-copy" id="accessory-reset-copy">确定已更换新笔芯？</p>
         <div class="accessory-reset-dialog-actions"><button type="button" class="accessory-reset-cancel">取消</button><button type="button" class="accessory-reset-accept">确认</button></div>
@@ -4544,24 +4541,23 @@ body { background:rgb(242,241,246); overflow:hidden }
   referenceTabs.querySelector('.n1-layer-18').addEventListener('click',()=>{setReferencePage(null);setMyPage(true);});
  const accessoryPage=document.createElement('section');
  accessoryPage.className='accessory-page-view';accessoryPage.id='accessory-page-view';accessoryPage.setAttribute('aria-label','配件耗材');accessoryPage.setAttribute('aria-hidden','true');accessoryPage.inert=true;
- const status='<div class="accessory-status"><span>12:00</span><span class="accessory-status-icons" aria-hidden="true"><svg width="17" height="13" viewBox="0 0 17 13" fill="#111"><rect x="0" y="8" width="2.5" height="5" rx=".7"/><rect x="4" y="6" width="2.5" height="7" rx=".7"/><rect x="8" y="3" width="2.5" height="10" rx=".7"/><rect x="12" y="0" width="2.5" height="13" rx=".7"/></svg><svg width="16" height="13" viewBox="0 0 16 13" fill="none" stroke="#111" stroke-width="1.7"><path d="M1 4.5a10 10 0 0 1 14 0M4 7.5a6 6 0 0 1 8 0M7 10.5a2 2 0 0 1 2 0"/></svg><svg width="25" height="13" viewBox="0 0 25 13"><rect x=".6" y="1" width="21" height="11" rx="2" fill="none" stroke="#111" stroke-width="1.3"/><rect x="2.4" y="2.8" width="15" height="7.4" rx="1" fill="#111"/><path d="M23 4v5" stroke="#111" stroke-width="1.5"/></svg></span></div>';
  const backButton='<button class="accessory-nav-back" type="button" aria-label="返回"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.5 3.5-6 6.5 6 6.5"/></svg></button>';
  const penIcon='<img class="accessory-row-icon" src="./asset/icons/accessory-pen.svg" alt="" aria-hidden="true">';
  const caseIcon='<img class="accessory-row-icon" src="./asset/icons/accessory-case.svg" alt="" aria-hidden="true">';
  const arrowIcon='<svg class="accessory-item-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m6 3 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
  const buyArrowIcon='<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m6 3 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
  accessoryPage.innerHTML=
-  '<section class="accessory-screen accessory-screen-3" aria-label="配件3" aria-hidden="true" inert>'+status+'<header class="accessory-nav">'+backButton+'<span class="accessory-nav-title">配件耗材</span></header>'+
+  '<section class="accessory-screen accessory-screen-3" aria-label="配件3" aria-hidden="true" inert><header class="accessory-nav">'+backButton+'<span class="accessory-nav-title">配件耗材</span></header>'+
    '<main class="accessory-list-scroll"><section class="accessory-category"><h2 class="accessory-category-title">笔芯</h2><div class="accessory-group">'+
     '<div class="accessory-item"><div class="accessory-item-heading">'+penIcon+'<span class="accessory-item-name">X5电磁笔笔芯</span>'+arrowIcon+'</div><span class="accessory-item-caption">预估还可使用2个月</span><div class="accessory-progress"><div class="accessory-progress-fill" style="width:84%"></div></div></div>'+
     '<button class="accessory-item accessory-a3-item" type="button" data-open="7" aria-label="打开A3电磁笔笔芯详情"><span class="accessory-item-heading">'+penIcon+'<span class="accessory-item-name">A3电磁笔笔芯</span>'+arrowIcon+'</span><span class="accessory-item-caption is-low">预估还可使用0个月</span><span class="accessory-progress"><span class="accessory-progress-fill is-low"></span></span></button>'+
    '</div></section><section class="accessory-category"><h2 class="accessory-category-title">皮套</h2><div class="accessory-group"><div class="accessory-item"><div class="accessory-item-heading">'+caseIcon+'<span class="accessory-item-name">A3办公本皮套</span>'+arrowIcon+'</div><span class="accessory-item-caption">预估还可使用2000小时</span><div class="accessory-progress"><div class="accessory-progress-fill" style="width:96%"></div></div></div></div></section></main></section>'+
-  '<section class="accessory-screen accessory-screen-7" aria-label="配件7" aria-hidden="true" inert>'+status+'<header class="accessory-nav">'+backButton+'<span class="accessory-nav-title"></span><button class="accessory-buy-link" type="button">前往购买'+buyArrowIcon+'</button></header>'+
+  '<section class="accessory-screen accessory-screen-7" aria-label="配件7" aria-hidden="true" inert><header class="accessory-nav">'+backButton+'<span class="accessory-nav-title"></span><button class="accessory-buy-link" type="button">前往购买'+buyArrowIcon+'</button></header>'+
    '<main class="accessory-detail-scroll"><div class="accessory-detail-figure"><img src="./assets/accessory-group-1118.svg" width="182" height="148" alt="X5电磁笔笔芯插画"><div class="accessory-detail-product">X5电磁笔笔芯</div></div>'+
     '<div class="accessory-usage"><div class="accessory-usage-cell"><span class="accessory-usage-label">已书写</span><span class="accessory-usage-value" data-used-months>0个月</span></div><div class="accessory-usage-cell"><span class="accessory-usage-label">剩余</span><span class="accessory-usage-value" data-left-months>3个月</span></div></div>'+
     '<div class="accessory-detail-copy"><p>电磁笔笔尖由耐磨树脂材质组成，可稳定识别书写轨迹。随着书写时长增加，笔尖会逐步磨损，降低圈选、书写识别精度。</p><p>建议累计使用120小时左右或笔尖磨损较重的时候更换新笔尖。</p></div>'+
     '<button class="accessory-replace" type="button">已更换（重置时长）</button></main>'+
-    '<div class="accessory-reset-confirm" data-open="false" aria-hidden="true" inert><section class="accessory-reset-dialog accessory-detail-reset-dialog" role="alertdialog" aria-modal="true" aria-labelledby="detail-reset-title" aria-describedby="detail-reset-copy"><img class="accessory-reset-dialog-visual" src="./assets/group-1462.svg" alt="" aria-hidden="true"><div class="accessory-reset-dialog-title" id="detail-reset-title">提示</div><p class="accessory-reset-dialog-copy" id="detail-reset-copy">确定已更换新笔芯？</p><div class="accessory-reset-dialog-actions"><button type="button" class="accessory-reset-cancel">取消</button><button type="button" class="accessory-reset-accept">确认</button></div></section></div></section>';
+    '<div class="accessory-reset-confirm" data-open="false" aria-hidden="true" inert><section class="accessory-reset-dialog accessory-detail-reset-dialog" role="alertdialog" aria-modal="true" aria-labelledby="detail-reset-title" aria-describedby="detail-reset-copy"><div class="accessory-reset-dialog-title" id="detail-reset-title">提示</div><p class="accessory-reset-dialog-copy" id="detail-reset-copy">确定已更换新笔芯？</p><div class="accessory-reset-dialog-actions"><button type="button" class="accessory-reset-cancel">取消</button><button type="button" class="accessory-reset-accept">确认</button></div></section></div></section>';
  app.append(accessoryPage);
  const listScreen=accessoryPage.querySelector('.accessory-screen-3');
  const detailScreen=accessoryPage.querySelector('.accessory-screen-7');
@@ -4569,6 +4565,8 @@ body { background:rgb(242,241,246); overflow:hidden }
  const detailResetButton=detailScreen.querySelector('.accessory-replace');
  const detailResetCancel=detailResetConfirm.querySelector('.accessory-reset-cancel');
  const detailResetAccept=detailResetConfirm.querySelector('.accessory-reset-accept');
+ const legacyAccessoryDetail=app.querySelector('.accessory-detail-page');
+ const legacyResetConfirm=legacyAccessoryDetail?.querySelector('.accessory-reset-confirm');
  const accessoryA3Item=listScreen.querySelector('.accessory-a3-item');
  const accessoryA3Caption=accessoryA3Item.querySelector('.accessory-item-caption');
  const accessoryA3Progress=accessoryA3Item.querySelector('.accessory-progress-fill');
@@ -4581,6 +4579,13 @@ body { background:rgb(242,241,246); overflow:hidden }
  };
  const setAccessoryPage=level=>{
   if(level){
+   if(legacyAccessoryDetail){
+    legacyAccessoryDetail.style.setProperty('display','none','important');
+    legacyAccessoryDetail.setAttribute('aria-hidden','true');
+    legacyAccessoryDetail.inert=true;
+   }
+   if(legacyResetConfirm){legacyResetConfirm.dataset.open='false';legacyResetConfirm.setAttribute('aria-hidden','true');legacyResetConfirm.inert=true;}
+   app.dataset.accessoryDetailOpen='false';
    app.dataset.accessoryPage=String(level);app.dataset.myPageOpen='true';
    page.inert=true;accessoryPage.inert=false;accessoryPage.setAttribute('aria-hidden','false');
    listScreen.inert=level!==3;listScreen.setAttribute('aria-hidden',String(level!==3));
@@ -4589,6 +4594,7 @@ body { background:rgb(242,241,246); overflow:hidden }
    if(level===7)detailScreen.querySelector('.accessory-detail-scroll').scrollTop=0;
   }else{
    delete app.dataset.accessoryPage;accessoryPage.inert=true;accessoryPage.setAttribute('aria-hidden','true');
+   if(legacyAccessoryDetail){legacyAccessoryDetail.style.removeProperty('display');legacyAccessoryDetail.setAttribute('aria-hidden',String(app.dataset.accessoryDetailOpen!=='true'));legacyAccessoryDetail.inert=app.dataset.accessoryDetailOpen!=='true';}
    listScreen.inert=true;detailScreen.inert=true;page.inert=false;
   }
  };
