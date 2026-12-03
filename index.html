@@ -57,6 +57,9 @@
 .n1-icon-9 { width: 20px; height: 20px; color: rgb(126, 168, 155); flex-shrink: 0; }
 /* All four pages share the notes tab bar's dimensions. */
 .n1-tabs-1 { --tabs-content-height: 72px; width: 100%; height: calc(var(--tabs-content-height) + env(safe-area-inset-bottom)); position: relative; flex: 0 0 calc(var(--tabs-content-height) + env(safe-area-inset-bottom)); margin-bottom:20px; z-index: 12; transform:none; }
+/* Prevent the mobile browser's transient tap flash on bottom navigation items. */
+.n1-tabs-1,.n1-tabs-1 .n1-layer-11,.n1-tabs-1 .n1-layer-13,.n1-tabs-1 .n1-layer-14,.n1-tabs-1 .n1-layer-18 { -webkit-tap-highlight-color:transparent; }
+.n1-tabs-1 .n1-layer-11:active,.n1-tabs-1 .n1-layer-13:active,.n1-tabs-1 .n1-layer-14:active,.n1-tabs-1 .n1-layer-18:active { background-color:transparent; }
 .n1-layer-10 { position: absolute; left: 0%; right: 0%; top: var(--tabs-content-height); bottom: 0; height: env(safe-area-inset-bottom); background: #FFFFFF; z-index: 0; overflow: hidden }
 .n1-tabs-1::after { content:""; position:absolute; left:0; right:0; bottom:-20px; height:20px; background:#fff; z-index:1; pointer-events:none; }
 .n1-layer-10 img { display: none }
@@ -737,6 +740,7 @@ body { background:rgb(242,241,246); overflow:hidden }
 
 /* Full-screen 我的 page */
 .reference-page-view { position:absolute; inset:0; z-index:88; display:none; overflow:hidden; background:#fff; }
+#note-1 > .n1-status-1 { display:none !important; }
 #note-1[data-reference-page="schedule"] .reference-page-view,#note-1[data-reference-page="reading"] .reference-page-view { display:block; }
 .reference-page-view > img { display:block; width:100%; height:100%; object-fit:fill; clip-path:inset(0 0 calc(92px + env(safe-area-inset-bottom)) 0); }
 .reference-page-view .reference-page-tabs { position:absolute; left:0; right:0; bottom:20px; margin:0; width:100%; height:calc(var(--tabs-content-height) + env(safe-area-inset-bottom)); z-index:2; background:#fff; }
