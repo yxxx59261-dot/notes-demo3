@@ -4587,8 +4587,10 @@ body { background:rgb(242,241,246); overflow:hidden }
   // Use the note selected icon's 24x24 frame coordinates without scaling the complete reading artwork.
   const readingSelectedFillFrame=readingSelectedLiveIcon.querySelector('rect[fill="#0F61F8"]');
   const readingSelectedBorderFrame=readingSelectedLiveIcon.querySelector('rect[stroke="#0F61F8"]');
+  const readingSelectedSpine=readingSelectedLiveIcon.querySelector('rect[fill="#8BC4FD"]');
   if(readingSelectedFillFrame){readingSelectedFillFrame.setAttribute('x','2');readingSelectedFillFrame.setAttribute('y','2');readingSelectedFillFrame.setAttribute('width','18');readingSelectedFillFrame.setAttribute('height','20');readingSelectedFillFrame.setAttribute('rx','3.5');}
   if(readingSelectedBorderFrame){readingSelectedBorderFrame.setAttribute('x','2.75');readingSelectedBorderFrame.setAttribute('y','2.75');readingSelectedBorderFrame.setAttribute('width','16.5');readingSelectedBorderFrame.setAttribute('height','18.5');readingSelectedBorderFrame.setAttribute('rx','2.75');}
+  if(readingSelectedSpine){readingSelectedSpine.setAttribute('x','6.417677');readingSelectedSpine.setAttribute('y','2');readingSelectedSpine.setAttribute('width','1.5942');readingSelectedSpine.setAttribute('height','20');}
   const readingBlueColors=new Set(['#0F61F8','#8BC4FD']);
   const readingBlueParts=[...readingSelectedLiveIcon.querySelectorAll('[fill],[stroke]')].filter(node=>['fill','stroke'].some(attribute=>readingBlueColors.has(node.getAttribute(attribute)?.toUpperCase())));
   const readingWhiteBookmark=readingSelectedLiveIcon.querySelector('[fill="#FFFFFF"]');
