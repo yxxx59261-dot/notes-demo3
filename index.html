@@ -1017,12 +1017,12 @@ body { background:rgb(242,241,246); overflow:hidden }
 #note-1 .n1-tabs-1 .n1-reading-tab .n1-layer-12 { left:0; right:auto; width:20px; height:20px; transform:none; }
 #note-1 .reference-page-tabs[data-active="reading"] .n1-reading-tab .n1-layer-12 { transform:none; }
 #note-1 .reference-page-tabs[data-active="reading"] .n1-reading-tab .n1-layer-12 > img { left:0; top:0; width:22px; height:22px; }
-#note-1 .n1-tabs-1 .n1-reading-tab img { display:block; width:20px; height:20px; object-fit:contain; opacity:1; transform:none; filter:none; }
+#note-1 .n1-tabs-1 .n1-reading-tab img { display:block; width:22px; height:22px; object-fit:contain; opacity:1; transform:translate(-0.9167px,-0.0417px) scale(1.0628,1.0318); transform-origin:center; filter:none; }
 #note-1 .reference-page-tabs:not([data-active="reading"]) .n1-reading-tab img,
-#note-1 > .n1-tabs-1 .n1-reading-tab img { width:21px; height:21px; top:0; }
+#note-1 > .n1-tabs-1 .n1-reading-tab img { width:22px; height:22px; top:0; }
 
 #note-1 .n1-tabs-1 .n1-reading-tab .n1-layer-12 > img, #note-1 .n1-tabs-1 .n1-reading-tab .n1-layer-12 > svg { position:absolute; left:0; top:0; margin:0; }
-#note-1 .n1-tabs-1 .reading-selected-live-icon { display:block; width:21px; height:21px; overflow:visible; pointer-events:none; }
+#note-1 .n1-tabs-1 .reading-selected-live-icon { display:block; width:22px; height:22px; overflow:visible; pointer-events:none; transform:none; }
 #note-1 .n1-tabs-1 .n1-reading-tab .n1-layer-12 { left:-1px; right:auto; width:22px; height:22px; transform:none; }
 #note-1 .n1-tabs-1 .n1-reading-tab .n1-layer-12 > img,
 #note-1 .n1-tabs-1 .n1-reading-tab .n1-layer-12 > .reading-selected-live-icon { left:0; top:0; width:22px; height:22px; }
@@ -4584,6 +4584,11 @@ body { background:rgb(242,241,246); overflow:hidden }
   const readingSelectedDocument=new DOMParser().parseFromString(readingSelectedMarkup,'image/svg+xml');
   const readingSelectedLiveIcon=document.importNode(readingSelectedDocument.documentElement,true);
   readingSelectedLiveIcon.classList.add('reading-selected-live-icon');
+  // Use the note selected icon's 24x24 frame coordinates without scaling the complete reading artwork.
+  const readingSelectedFillFrame=readingSelectedLiveIcon.querySelector('rect[fill="#0F61F8"]');
+  const readingSelectedBorderFrame=readingSelectedLiveIcon.querySelector('rect[stroke="#0F61F8"]');
+  if(readingSelectedFillFrame){readingSelectedFillFrame.setAttribute('x','2');readingSelectedFillFrame.setAttribute('y','2');readingSelectedFillFrame.setAttribute('width','18');readingSelectedFillFrame.setAttribute('height','20');readingSelectedFillFrame.setAttribute('rx','3.5');}
+  if(readingSelectedBorderFrame){readingSelectedBorderFrame.setAttribute('x','2.75');readingSelectedBorderFrame.setAttribute('y','2.75');readingSelectedBorderFrame.setAttribute('width','16.5');readingSelectedBorderFrame.setAttribute('height','18.5');readingSelectedBorderFrame.setAttribute('rx','2.75');}
   const readingBlueColors=new Set(['#0F61F8','#8BC4FD']);
   const readingBlueParts=[...readingSelectedLiveIcon.querySelectorAll('[fill],[stroke]')].filter(node=>['fill','stroke'].some(attribute=>readingBlueColors.has(node.getAttribute(attribute)?.toUpperCase())));
   const readingWhiteBookmark=readingSelectedLiveIcon.querySelector('[fill="#FFFFFF"]');
