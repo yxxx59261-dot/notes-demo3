@@ -1026,6 +1026,24 @@ body { background:rgb(242,241,246); overflow:hidden }
 #note-1 .n1-tabs-1 .n1-reading-tab .n1-layer-12 { left:0; right:auto; width:22px; height:22px; transform:none; }
 #note-1 .n1-tabs-1 .n1-reading-tab .n1-layer-12 > img,
 #note-1 .n1-tabs-1 .n1-reading-tab .n1-layer-12 > .reading-selected-live-icon { left:0; top:0; width:22px; height:22px; }
+</style><style id="note-more-sheet-styles">
+.handwrite-more { border:1.5px solid #444 !important; border-radius:50% !important; }
+.handwrite-more img { display:none !important; }
+.handwrite-more::before { content:"" !important; left:5px !important; top:10px !important; width:3px; height:3px; border-radius:50%; background:#444; box-shadow:5px 0 #444,10px 0 #444; }
+.handwrite-more.is-open { border-color:transparent !important; }
+.handwrite-more.is-open::before { left:5px !important; top:10px !important; background:#666; box-shadow:5px 0 #666,10px 0 #666; }
+.note-more-scrim { position:absolute; inset:0; z-index:70; background:rgba(0,0,0,.34); opacity:0; visibility:hidden; pointer-events:none; transition:opacity 220ms ease,visibility 0s linear 240ms; }
+.note-more-sheet { position:absolute; left:0; right:0; bottom:0; z-index:71; box-sizing:border-box; min-height:230px; padding:22px 20px max(26px,env(safe-area-inset-bottom)); border-radius:20px 20px 0 0; background:#fff; color:#202020; opacity:0; visibility:hidden; pointer-events:none; transform:translateY(28px); transition:opacity 220ms ease,transform 300ms cubic-bezier(.22,.8,.25,1),visibility 0s linear 320ms; }
+.handwrite-screen[data-more-open="true"] .note-more-scrim { opacity:1; visibility:visible; pointer-events:auto; transition:opacity 220ms ease,visibility 0s; }
+.handwrite-screen[data-more-open="true"] .note-more-sheet { opacity:1; visibility:visible; pointer-events:auto; transform:translateY(0); transition:opacity 220ms ease,transform 300ms cubic-bezier(.22,.8,.25,1),visibility 0s; }
+.note-more-sheet-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:18px; }
+.note-more-sheet-title { font:600 17px/24px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif; }
+.note-more-edit { width:34px; height:34px; border:0; border-radius:50%; background:#f5f5f7; color:#555; font:20px/34px -apple-system,BlinkMacSystemFont,sans-serif; }
+.note-more-meta { color:#999; font:13px/20px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif; }
+.note-more-divider { height:1px; margin:16px 0; background:#eee; }
+.note-more-section { color:#333; font:500 15px/22px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif; }
+.note-more-transcript { margin-top:10px; color:#888; font:14px/22px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif; }
+@media(prefers-reduced-motion:reduce){.note-more-scrim,.note-more-sheet{transition:none!important}}
 </style></head><body><div class="demo-stage"><div class="device"><div data-node-id="758:25892" data-name="笔记1" class="n1-screen-1 note-screen" aria-label="全部笔记" id="note-1" data-view="notes"><div data-node-id="758:25985" data-name="Bars/Status Bars/iPhone/Light" class="n1-status-1">
     <div data-node-id="758:25985/0:14596" data-name="Battery" class="n1-layer-1">
       <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiBmaWxsPSJub25lIiB2ZXJzaW9uPSIxLjEiIHdpZHRoPSIyNC4zMyIgaGVpZ2h0PSIxMS4zMyIgdmlld0JveD0iMCAwIDI0LjMyODAzMzQ0NzI2NTYyNSAxMS4zMzMzNzQwMjM0Mzc1Ij48ZyBzdHlsZT0ib3BhY2l0eTowLjM0OTk5OTk5NDAzOTUzNTU7Ij48cGF0aCBkPSJNMC41IDMuMTY2NjY2NzQ2MTM5NTI2NEMwLjUwMDAwMDAwMDAwMDAwMDIgMS42OTM5MDczNjkzNjU3NjE4IDEuNjkzOTA3MzY5MzY1NzYyMiAwLjUgMy4xNjY2NjY3NDYxMzk1MjY0IDAuNUwxOC44MzMzMzMyNTM4NjA0NzQgMC41QzIwLjMwNjA5MjYzMDYzNDI0IDAuNSAyMS41IDEuNjkzOTA3MzY5MzY1NzYyMiAyMS41IDMuMTY2NjY2NzQ2MTM5NTI2NEwyMS41IDguMTY2NjY2MjY5MzAyMzY4QzIxLjUgOS42Mzk0MjU2NDYwNzYxMzIgMjAuMzA2MDkyNjMwNjM0MjQgMTAuODMzMzMzMDE1NDQxODk1IDE4LjgzMzMzMzI1Mzg2MDQ3NCAxMC44MzMzMzMwMTU0NDE4OTVMMy4xNjY2NjY3NDYxMzk1MjY0IDEwLjgzMzMzMzAxNTQ0MTg5NUMxLjY5MzkwNzM2OTM2NTc2MjIgMTAuODMzMzMzMDE1NDQxODk1IDAuNSA5LjYzOTQyNTY0NjA3NjEzMiAwLjUgOC4xNjY2NjYyNjkzMDIzNjhaIiBmaWxsLW9wYWNpdHk9IjAiIHN0cm9rZS1vcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMSIvPjwvZz48cGF0aCBkPSJNMjMsMy42NjY2MjU5NzY1NjI1QzIzLDMuNjY2NjI1OTc2NTYyNSwyMyw3LjY2NjYyNTk3NjU2MjUsMjMsNy42NjY2MjU5NzY1NjI1QzIzLjgwNDczMTEzLDcuMzI3ODQ5Mzc2NTYyNSwyNC4zMjgwMzgsNi41Mzk3NTkxNzY1NjI1LDI0LjMyODAzOCw1LjY2NjYyNTk3NjU2MjVDMjQuMzI4MDM4LDQuNzkzNDkyNjc2NTYyNSwyMy44MDQ3MzExMyw0LjAwNTQwMjUwNjU2MjUsMjMsMy42NjY2MjU5NzY1NjI1WiIgZmlsbD0iIzAwMDAwMCIgZmlsbC1vcGFjaXR5PSIxIiBzdHlsZT0ib3BhY2l0eTowLjQwMDAwMDAwNTk2MDQ2NDU7Ii8+PHBhdGggZD0iTTIgMy4zMzMzMzMzNzMwNjk3NjNDMiAyLjU5Njk1MzY4NDY4Mjg4MSAyLjU5Njk1MzY4NDY4Mjg4MSAyIDMuMzMzMzMzMzczMDY5NzYzIDJMMTguNjY2NjY2NjI2OTMwMjM3IDJDMTkuNDAzMDQ2MzE1MzE3MTIgMiAyMCAyLjU5Njk1MzY4NDY4Mjg4MSAyMCAzLjMzMzMzMzM3MzA2OTc2M0wyMCA4LjAwMDAwMDExOTIwOTI5QzIwIDguNzM2Mzc5ODA3NTk2MTcyIDE5LjQwMzA0NjMxNTMxNzEyIDkuMzMzMzMzNDkyMjc5MDUzIDE4LjY2NjY2NjYyNjkzMDIzNyA5LjMzMzMzMzQ5MjI3OTA1M0wzLjMzMzMzMzM3MzA2OTc2MyA5LjMzMzMzMzQ5MjI3OTA1M0MyLjU5Njk1MzY4NDY4Mjg4MSA5LjMzMzMzMzQ5MjI3OTA1MyAyIDguNzM2Mzc5ODA3NTk2MTcyIDIgOC4wMDAwMDAxMTkyMDkyOVoiIGZpbGw9IiMwMDAwMDAiIGZpbGwtb3BhY2l0eT0iMSIvPjwvc3ZnPg==" data-source="./asset/icons/svg_1e20c04f.svg" alt="" class="n1-icon-1">
@@ -2354,6 +2372,14 @@ body { background:rgb(242,241,246); overflow:hidden }
         <button type="button" class="handwrite-more" aria-label="更多"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAYAAACOEfKtAAACz0lEQVR42u2dSXLEIAxF+2h9pL6Rj9RHcoqqUOWeQMOXGKQFqwQHP0sChPi5ned5yyZvUw3m+XyepR3H8dHqz0pLgP+wCpjH43He73dRK30r3BAAqzVJgVGAesNcHtpomNuB8wZpBm80OC+Q04IrL3xtqOeWMU4HsHxZzQtxZtLrUkcKFmmNQ6wOvfQoz5LARFijG7xqaR7rSw5M7ZjEHamD9AKnAVl+zxUgB94M20NLiCbwZgAnGbcEYgh4nJjNhQj947NlSqQuzTGCUPA4EwwVovqLaWaw0Q1hFOq4t5LlSdxZBbDnuivDo0LsubLZg1dqPUMRAWy57spxTwKxZSwi69v1hE3icWzr2yHuIa2QZX07uq4WYlofGmBk66NAbAJsuW8E65NYIdl9o9W8iACm+/LdON1XsBO78hAFznTj4xPgr/gX0X17RnVlwg6aCfDVK7sAI8Y/Shx8AYieQN6/HLeUAtH/GpJqISYyDtbxkEkjTu4oLyFNK1H6S+K5K0DK4VMLgrY/+sSNMjeQZxvEIU3vmdSKB6v+nGfCAXJK3DQfANGfE08T4CoAES48OgTAAVpMIq2vP3oSymXM6ssY1EL2W/0zp/+32hfJQpqywcitHGIrl8kEQDKhN9tEbJQUXyZUUQnVTOkrU/oZB+nLsZ+ncunG/BNK6CI2mvuySjsiAeQUGMC3Ujtb37etYAJUVqeZbOijWJ8IYNQS319rYbO00k6u20qDwYuud7zm0NqJ5UUbq4s2yPtkq8KjZLBDXzZE3AOExIgRmlWz3BnOC9ceF67zyr+z6MSMcdECnrnsyQwuTRUHcpM94UIcNcFw5PfchXck0k9eILm6hcOknzTiY2iYVc1tOfExrXrau5AsRwJPq5A5jfxdCjAOlp/zalbr02l0/CzBWS7up9LxWwmcG0BPmCPEHlMKflWALYXe3j8kmGnMIcvWkO0PMOKBTp56UZcAAAAASUVORK5CYII=" alt="" draggable="false"></button>
       </div>
     </header>
+    <div class="note-more-scrim" aria-hidden="true"></div>
+    <section class="note-more-sheet" role="dialog" aria-modal="true" aria-label="记录笔记更多信息" aria-hidden="true">
+      <div class="note-more-sheet-head"><div class="note-more-sheet-title">记录笔记</div><button type="button" class="note-more-edit" aria-label="编辑笔记">✎</button></div>
+      <div class="note-more-meta">1页，修改时间：<span class="note-more-modified">2025-06-23 17:38:34</span></div>
+      <div class="note-more-divider"></div>
+      <div class="note-more-section">录音转写</div>
+      <div class="note-more-transcript">查看这条笔记的录音转写内容</div>
+    </section>
     <div class="paper-viewport" aria-label="笔记纸张">
       <div class="paper-stage">
       <div class="paper-canvas"><button type="button" class="paper-index" aria-label="目录"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADwAAAA8CAYAAAA6/NlyAAAACXBIWXMAAAsSAAALEgHS3X78AAABN0lEQVRogeXaUarEIBBE0bs0l+SOXJJLqsEHAxJi0s7Hi6YO9Fd0sEOSwUJkBplBZpAZZAaZQWaQGWSGq4ulFKWU/irnPPXDtdYlKtxw3+xs023cce6TVbvGmV302V3rtetPN3hWtw1H7lb0ydii4TJY+I4Nl1LuGz57rPuJV9pNaWNXqam/pe/i3wKZQWaQGWQGmUFmkBlkBplBZpAZZIbIoLst4SszrRTYCx/nrlD1sObpAODOihFPiQQAkck7BHgpGvGMJu4Y8eQubbWIaUs00zoG8TMfre2C+LdCZpAZZAaZQWaQGWQGmUFmkBlkBpnhbsAoKnldw/UkqomeBGjj2nZyhSrRIw+jTbxdplU3jHhSJNP69WDaig1np0wrH6Kpy690Gzh6+XeFzCAzyAwyw9ML+G8fSc6oXFuYhvMAAAAASUVORK5CYII=" alt="" draggable="false"></button><div class="paper-editor" contenteditable="true" role="textbox" aria-multiline="true" aria-label="笔记内容" spellcheck="true" inputmode="text" enterkeyhint="next" autocapitalize="sentences" tabindex="0"></div></div>
@@ -3354,7 +3380,7 @@ body { background:rgb(242,241,246); overflow:hidden }
     // Showing an existing note at text-fit scale is only a preview state.
     // The 1.0x control becomes selected only after the user explicitly uses it
     // while editing.
-    const active=paperEditing&&paperFitSelected&&isPaperTextFitZoom();
+    const active=paperEditing&&paperFitSelected;
     paperFitButton.classList.toggle('is-active',active);
     paperFitButton.setAttribute('aria-pressed',String(active));
     const label=active?'恢复纸张大小':'纸张缩放至1.0倍';
@@ -3385,7 +3411,6 @@ body { background:rgb(242,241,246); overflow:hidden }
   paperFitButton.addEventListener('click',event=>{
     event.preventDefault();
     event.stopPropagation();
-    if(!paperEditing)return;
     paperFitButton.classList.remove('is-tapping');
     void paperFitButton.offsetWidth;
     paperFitButton.classList.add('is-tapping');
@@ -3395,13 +3420,25 @@ body { background:rgb(242,241,246); overflow:hidden }
     cancelAnimationFrame(flingFrame);
     cancelAnimationFrame(caretScrollFrame);
     const fitZoom=getPaperTextFitZoom();
-    const isAtFit=Math.abs(paperZoom-fitZoom)<.012;
-    const restoreZoom=paperFitSelected&&isAtFit;
+    const enteringFromPreview=!paperEditing;
+    const restoreZoom=!enteringFromPreview&&paperFitSelected;
+    if(enteringFromPreview){
+      paperEditing=true;
+      paperEditor.contentEditable='true';
+      paperEditor.setAttribute('aria-readonly','false');
+      paperZoomBeforeFit=1;
+      syncEditToolbar();
+      paperEditor.focus({preventScroll:true});
+      if(!window.getSelection()?.rangeCount||!paperEditor.contains(window.getSelection().anchorNode))placeCaretAtNoteEnd();
+      fit();
+    }else if(!restoreZoom){
+      paperZoomBeforeFit=paperZoom;
+    }
     const targetZoom=restoreZoom
       ? Math.max(.01,Math.min(2.2,paperZoomBeforeFit??1))
       : fitZoom;
-    if(!restoreZoom&&(!isAtFit||paperZoomBeforeFit==null))paperZoomBeforeFit=isAtFit?1:paperZoom;
     paperFitSelected=!restoreZoom;
+    updatePaperFitButtonState();
     if(Math.abs(paperZoom-targetZoom)<.001){
       updatePaperFitButtonState();
       return;
@@ -3517,6 +3554,7 @@ body { background:rgb(242,241,246); overflow:hidden }
     if(event.touches.length===2&&touchStartDistance){
       paperTapMoved=true;
       event.preventDefault();
+      if(paperFitSelected)return;
       const [a,b]=event.touches;
       const distance=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);
       setPaperZoom(gestureStartZoom*(distance/touchStartDistance),(a.clientX+b.clientX)/2,(a.clientY+b.clientY)/2);
@@ -3591,6 +3629,7 @@ body { background:rgb(242,241,246); overflow:hidden }
   const snapPaperToNormal=()=>{
     if(!pinchActive)return;
     pinchActive=false;
+    if(paperFitSelected)return;
     cancelPaperZoomAnimation();
     const from=paperZoom;
     const target=getPaperWidthFitZoom();
@@ -3668,7 +3707,7 @@ body { background:rgb(242,241,246); overflow:hidden }
     let top=paperViewport.scrollTop;
     // At the 1.0x text-fit scale the whole writing area is already visible;
     // keep its horizontal position stable while retaining vertical caret follow.
-    if(horizontal&&!isPaperTextFitZoom()){
+    if(horizontal&&!paperFitSelected&&!isPaperTextFitZoom()){
       if(rect.right>bounds.right-horizontalInset)left+=(rect.right-(bounds.right-horizontalInset))/scaleX;
       if(rect.left<bounds.left+horizontalInset)left-=(bounds.left+horizontalInset-rect.left)/scaleX;
     }
@@ -3746,6 +3785,7 @@ body { background:rgb(242,241,246); overflow:hidden }
   };
   const enterPaperEditMode=event=>{
     if(app.dataset.handwriteOpen!=='true'||paperTapMoved||pinchActive)return;
+    if(paperEditing&&paperFitSelected)return;
     // Existing notes open in a read-only preview scale. Expand them to the
     // editing scale when the user taps the paper, even when preview happens to
     // use the same text-fit value as the 1.0x control.
@@ -3847,6 +3887,7 @@ body { background:rgb(242,241,246); overflow:hidden }
     app.dataset.handwriteOpen=String(next);
     handwriteScreen.setAttribute('aria-hidden',String(!next));
     if(next){
+      setNoteMoreOpen(false);
       paperZoomBeforeFit=null;
       paperFitSelected=false;
       // 新建从空白纸开始；点击已有卡片时加载对应笔记内容。
@@ -4031,7 +4072,48 @@ body { background:rgb(242,241,246); overflow:hidden }
     const card=event.target.closest('[data-note-type]');
     if(card&&card.parentElement===noteList){event.preventDefault();openNoteCard(card);}
   });
-  handwriteScreen.querySelector('.handwrite-back').addEventListener('click',()=>openHandwrite(false));
+  const handwriteMore=handwriteScreen.querySelector('.handwrite-more');
+  const noteMoreScrim=handwriteScreen.querySelector('.note-more-scrim');
+  const noteMoreSheet=handwriteScreen.querySelector('.note-more-sheet');
+  const noteMoreModified=handwriteScreen.querySelector('.note-more-modified');
+  const setNoteMoreOpen=open=>{
+    const next=Boolean(open&&currentDraftCard);
+    handwriteScreen.dataset.moreOpen=String(next);
+    handwriteMore.classList.toggle('is-open',next);
+    handwriteMore.setAttribute('aria-expanded',String(next));
+    noteMoreSheet.setAttribute('aria-hidden',String(!next));
+    if(next&&currentDraftCard){
+      const modified=new Date(currentDraftCard.dataset.modified||Date.now());
+      if(!Number.isNaN(modified.getTime())){
+        const pad=value=>String(value).padStart(2,'0');
+        noteMoreModified.textContent=`${modified.getFullYear()}-${pad(modified.getMonth()+1)}-${pad(modified.getDate())} ${pad(modified.getHours())}:${pad(modified.getMinutes())}:${pad(modified.getSeconds())}`;
+      }
+    }
+  };
+  handwriteMore.setAttribute('aria-haspopup','dialog');
+  handwriteMore.setAttribute('aria-expanded','false');
+  handwriteMore.addEventListener('click',event=>{
+    event.preventDefault();event.stopPropagation();
+    if(!currentDraftCard)return;
+    setNoteMoreOpen(handwriteScreen.dataset.moreOpen!=='true');
+  });
+  noteMoreScrim.addEventListener('click',()=>setNoteMoreOpen(false));
+  handwriteScreen.querySelector('.note-more-edit').addEventListener('click',()=>{
+    setNoteMoreOpen(false);
+    if(!currentDraftCard)return;
+    paperEditing=true;
+    paperFitSelected=false;
+    paperEditor.contentEditable='true';
+    paperEditor.setAttribute('aria-readonly','false');
+    cancelPaperZoomAnimation();
+    const finishEdit=()=>{setPaperZoom(1);updatePaperFitButtonState();paperEditor.focus({preventScroll:true});placeCaretAtNoteEnd();positionPaperIndex();};
+    if(Math.abs(paperZoom-1)>.01)animatePaperZoom(paperZoom,1,300,finishEdit);
+    else finishEdit();
+  });
+  handwriteScreen.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&handwriteScreen.dataset.moreOpen==='true'){event.preventDefault();setNoteMoreOpen(false);handwriteMore.focus({preventScroll:true});}
+  });
+    handwriteScreen.querySelector('.handwrite-back').addEventListener('click',()=>openHandwrite(false));
   const filterOverlay=document.createElement('div');
   filterOverlay.id='type-filter-overlay';filterOverlay.className='type-filter-overlay';
   filterOverlay.setAttribute('role','dialog');filterOverlay.setAttribute('aria-label','筛选笔记类型');
