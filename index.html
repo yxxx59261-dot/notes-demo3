@@ -3231,6 +3231,7 @@ body { background:rgb(242,241,246); overflow:hidden }
   let paperZoom=1;
   let paperFitted=false;
   let paperZoomBeforeFit=null;
+  let paperFitSelected=false;
   let paperEditing=false;
   let gestureStartZoom=1;
   let paperZoomAnimationFrame=0;
@@ -3350,7 +3351,10 @@ body { background:rgb(242,241,246); overflow:hidden }
     return Number.isFinite(fitZoom)&&Math.abs(paperZoom-fitZoom)<.012;
   };
   const updatePaperFitButtonState=()=>{
-    const active=isPaperTextFitZoom();
+    // Showing an existing note at text-fit scale is only a preview state.
+    // The 1.0x control becomes selected only after the user explicitly uses it
+    // while editing.
+    const active=paperEditing&&paperFitSelected&&isPaperTextFitZoom();
     paperFitButton.classList.toggle('is-active',active);
     paperFitButton.setAttribute('aria-pressed',String(active));
     const label=active?'恢复纸张大小':'纸张缩放至1.0倍';
@@ -3381,6 +3385,7 @@ body { background:rgb(242,241,246); overflow:hidden }
   paperFitButton.addEventListener('click',event=>{
     event.preventDefault();
     event.stopPropagation();
+    if(!paperEditing)return;
     paperFitButton.classList.remove('is-tapping');
     void paperFitButton.offsetWidth;
     paperFitButton.classList.add('is-tapping');
@@ -3391,11 +3396,16 @@ body { background:rgb(242,241,246); overflow:hidden }
     cancelAnimationFrame(caretScrollFrame);
     const fitZoom=getPaperTextFitZoom();
     const isAtFit=Math.abs(paperZoom-fitZoom)<.012;
-    const targetZoom=isAtFit
-      ? Math.max(.01,Math.min(2.2,paperZoomBeforeFit??2))
+    const restoreZoom=paperFitSelected&&isAtFit;
+    const targetZoom=restoreZoom
+      ? Math.max(.01,Math.min(2.2,paperZoomBeforeFit??1))
       : fitZoom;
-    if(!isAtFit)paperZoomBeforeFit=paperZoom;
-    if(Math.abs(paperZoom-targetZoom)<.001)return;
+    if(!restoreZoom&&(!isAtFit||paperZoomBeforeFit==null))paperZoomBeforeFit=isAtFit?1:paperZoom;
+    paperFitSelected=!restoreZoom;
+    if(Math.abs(paperZoom-targetZoom)<.001){
+      updatePaperFitButtonState();
+      return;
+    }
     const startZoom=paperZoom;
     const startLeft=paperViewport.scrollLeft;
     const startTop=paperViewport.scrollTop;
@@ -3736,9 +3746,10 @@ body { background:rgb(242,241,246); overflow:hidden }
   };
   const enterPaperEditMode=event=>{
     if(app.dataset.handwriteOpen!=='true'||paperTapMoved||pinchActive)return;
-    // The text-fit/1.0x mode is already the intended editing scale. Keep it
-    // stable even if the editor briefly blurred while a toolbar control was used.
-    const needsZoom=paperZoom<.99&&!isPaperTextFitZoom();
+    // Existing notes open in a read-only preview scale. Expand them to the
+    // editing scale when the user taps the paper, even when preview happens to
+    // use the same text-fit value as the 1.0x control.
+    const needsZoom=paperZoom<.99;
     if(paperEditing&&!needsZoom)return;
     const clickedRange=caretRangeFromPoint(event.clientX,event.clientY)?.cloneRange()||null;
     const canvasBounds=paperCanvas.getBoundingClientRect();
@@ -3751,6 +3762,7 @@ body { background:rgb(242,241,246); overflow:hidden }
     };
     if(event.cancelable)event.preventDefault();
     paperEditing=true;
+    paperFitSelected=false;
     paperEditor.contentEditable='true';
     paperEditor.setAttribute('aria-readonly','false');
     cancelPaperZoomAnimation();
@@ -3772,6 +3784,7 @@ body { background:rgb(242,241,246); overflow:hidden }
       setPaperZoom(1);
       recenterPendingEdit();
       positionPaperIndex();
+      updatePaperFitButtonState();
     };
     if(needsZoom){
       const overshootZoom=Math.min(1.035,1+(1-paperZoom)*.08);
@@ -3835,6 +3848,7 @@ body { background:rgb(242,241,246); overflow:hidden }
     handwriteScreen.setAttribute('aria-hidden',String(!next));
     if(next){
       paperZoomBeforeFit=null;
+      paperFitSelected=false;
       // 新建从空白纸开始；点击已有卡片时加载对应笔记内容。
       const noteText=noteCard?noteBodyForCard(noteCard):'';
       setPaperEditorText(noteText);
