@@ -616,6 +616,7 @@ body { background:rgb(242,241,246); overflow:hidden }
 .edit-toolbar-fit:active { opacity:.68; }
 .edit-toolbar-fit.is-active { background:transparent; }
 .edit-toolbar-fit.is-active .edit-toolbar-fit-provided-icon rect[fill="#FFFFFF"] { fill:#f1f4ff; }
+.edit-toolbar-fit.is-active .edit-toolbar-fit-provided-icon g[clip-path] path { fill:#4169E1; }
 .edit-toolbar-fit:focus-visible { outline:2px solid #4169e1; outline-offset:2px; }
 .edit-toolbar-fit-icon { display:block; width:22px; height:22px; }
 /* Anchor both floating rows above the visible keyboard. */
@@ -635,7 +636,7 @@ body { background:rgb(242,241,246); overflow:hidden }
 .handwrite-more::before { content:"•••"; position:absolute; left:2px; top:2px; color:#444; font:700 12px/13px -apple-system,BlinkMacSystemFont,sans-serif; letter-spacing:1px; }
 .handwrite-index { position:absolute; left:24px; top:159px; width:15px; height:15px; z-index:2; }
 .paper-viewport { position:absolute; inset:0; padding-top:var(--handwrite-nav-height); box-sizing:border-box; overflow:auto; overflow-anchor:none; overscroll-behavior:contain; scrollbar-width:none; -webkit-overflow-scrolling:touch; background:#f1f0f5; touch-action:pan-x pan-y; }
-.handwrite-screen[data-keyboard-open="true"] .paper-viewport { background:#fff; }
+.handwrite-screen[data-keyboard-open="true"] .paper-viewport { background:#f1f0f5; }
 .paper-viewport::-webkit-scrollbar { display:none; }
 .paper-stage { position:relative; width:794px; height:1123px; flex:none; margin:0 auto; transform-origin:top left; }
 .paper-canvas { position:absolute; inset:0 auto auto 0; width:794px; min-height:1123px; margin:0; padding:14px 0 120px; background:#fff; box-shadow:0 2px 4px rgba(35,36,42,.16),0 5px 9px rgba(35,36,42,.07); transform-origin:top left; will-change:transform; transition:box-shadow 160ms ease; }
