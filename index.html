@@ -3863,13 +3863,15 @@ body { background:rgb(242,241,246); overflow:hidden }
     }:paperFitSelected?null:tapPoint;
     editCenterUntil=performance.now()+1600;
     const settleEditZoom=()=>{
-      setPaperZoom(1);
       recenterPendingEdit();
       positionPaperIndex();
       updatePaperFitButtonState();
     };
     if(needsZoom){
-      animatePaperZoomWithBounce(paperZoom,1,settleEditZoom,{onFrame:recenterPendingEdit});
+      // Keep the caret-centered pan in the same animation frames as the zoom.
+      // A separate overshoot-and-settle pass made this edit-entry motion feel
+      // like it moved first, then enlarged, with a small jump at the end.
+      animatePaperZoom(paperZoom,1,430,settleEditZoom,{onFrame:recenterPendingEdit});
     }else{
       if(!paperFitSelected)recenterPendingEdit();
       positionPaperIndex();
