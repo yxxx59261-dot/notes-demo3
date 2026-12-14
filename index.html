@@ -2395,11 +2395,10 @@ body { background:rgb(242,241,246); overflow:hidden }
     noteList.style.setProperty('--refresh-pull',refreshThreshold+'px');
     refreshBird.style.opacity='1';
     refreshBird.style.transform='translateX(-50%) scale(1)';
-    refreshLabel.textContent='刷新中';
+    refreshLabel.textContent='';
     refreshIndicator.classList.add('is-flapping');
     refreshTimer=window.setTimeout(()=>{
       refreshIndicator.classList.remove('is-flapping');
-      refreshLabel.textContent='刷新成功';
       refreshTimer=window.setTimeout(settleRefresh,750);
     },800);
   };
