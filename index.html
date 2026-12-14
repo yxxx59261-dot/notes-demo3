@@ -308,6 +308,17 @@ body { background:rgb(242,241,246); overflow:hidden }
 .device { width:375px; height:812px; flex:none; position:relative }
 .device > .note-screen { transform-origin:top left; border-radius:0; box-shadow:none }
 .note-list { position:relative; z-index:1; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:none; touch-action:manipulation; -webkit-overflow-scrolling:touch; }
+#note-1 .note-list[data-refresh-active="true"] { padding-top:calc(28px + var(--refresh-pull, 0px)); }
+#note-1 .note-list[data-refresh-settling="true"] { transition:padding-top 300ms cubic-bezier(.2,.8,.2,1); }
+#note-1 .note-refresh-indicator { position:absolute; top:0; left:0; right:0; height:72px; opacity:0; pointer-events:none; z-index:3; }
+#note-1 .note-list[data-refresh-active="true"] .note-refresh-indicator { opacity:1; }
+#note-1 .note-refresh-bird { position:absolute; top:0; left:50%; width:64px; height:58px; opacity:var(--refresh-bird-opacity, 0); transform:translateX(-50%) scale(var(--refresh-bird-scale, .2)); transform-origin:50% 50%; }
+#note-1 .note-refresh-bird svg { display:block; width:64px; height:58px; }
+#note-1 .note-refresh-label { position:absolute; top:47px; left:0; right:0; color:#94C9FF; font:400 10px/14px "PingFang SC",sans-serif; text-align:center; }
+@keyframes note-refresh-rear-flap { 0%,100% { transform:rotate(0deg); } 50% { transform:rotate(-8deg); } }
+@keyframes note-refresh-front-flap { 0%,100% { transform:rotate(0deg); } 50% { transform:rotate(7deg); } }
+#note-1 .note-refresh-indicator.is-flapping .note-refresh-rear-wing { transform-origin:36px 31px; animation:note-refresh-rear-flap 380ms ease-in-out 2; }
+#note-1 .note-refresh-indicator.is-flapping .note-refresh-front-wing { transform-origin:37px 31px; animation:note-refresh-front-flap 380ms ease-in-out 2; }
 .n1-screen-1::after { content:""; display:block; position:absolute; left:0; right:0; bottom:0; height:20px; background:#fff; z-index:13; pointer-events:none; }
 .note-list::-webkit-scrollbar { display:none }
 .note-screen > [data-name="导航栏"] { pointer-events:none }
@@ -2318,6 +2329,102 @@ body { background:rgb(242,241,246); overflow:hidden }
   const options=document.getElementById('sort-options');
   const sortItems=[...options.querySelectorAll('.sort-option')];
   const noteList=app.querySelector('.note-list');
+  const refreshBirdSvg="<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" fill=\"none\" version=\"1.1\" width=\"64\" height=\"58\" viewBox=\"0 0 64 58\"><defs><clipPath id=\"master_svg0_3268_63301\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"58\" rx=\"0\"/></clipPath><clipPath id=\"bgblur_master_svg1_3268_62855_clip_path\" clipPathUnits=\"userSpaceOnUse\"><path d=\"M48.630262,21.820764099999998C49.044478999999995,21.9286311,49.135435,22.4868076,48.776087000000004,22.7206311C47.88632,23.2997308,46.891857,23.4876232,45.730719,24.1925125C42.386747,26.2225695,42.986603,30.352956,41.300339,34.688158C39.505246,39.303114,32.1418066,42.660925,24.29495615,41.889431C23.973180084,41.857754,23.88967391,41.430119000000005,24.16998652,41.2679C27.473074,39.356798,28.3786478,32.657849,31.6693206,26.386954799999998C35.185187,19.68667406,38.904896,18.45995331,42.575693,19.18284808C44.915022,19.643576799999998,46.505693,21.2675059,48.630262,21.820764099999998Z\" fill-rule=\"evenodd\" clip-rule=\"evenodd\"/></clipPath><filter id=\"bgblur_master_svg2_3268_62855_filter\" filterUnits=\"userSpaceOnUse\" x=\"-22.971908569335938\" y=\"-27.971908569335938\" width=\"118.94381713867188\" height=\"116.94381713867188\" color-interpolation-filters=\"sRGB\"><feGaussianBlur stdDeviation=\"7.828651428222656\"/></filter><g id=\"bgblur_master_svg3_3268_62855_backdrop\"><path d=\"M25.81838053,17.37776235C25.91303241,17.025546005,26.3205338,16.88465947,26.5996739,17.10670701C28.420229,18.5550724,29.7717586,18.5704576,32.390959699999996,19.5859644C35.373408,20.742444,38.710136,22.8617921,39.960871,24.6637573C42.175476,27.854275,42.615939999999995,31.289918999999998,41.136297,35.229729C39.407157,39.833867999999995,29.8364372,38.504692,27.011658699999998,32.682966C23.9757403,26.425703,25.081424057,20.1222837,25.81838053,17.37776235Z\" fill-rule=\"evenodd\" fill=\"#389BFF\" fill-opacity=\"1\"/></g><filter id=\"master_svg4_3268_62855\" filterUnits=\"objectBoundingBox\" color-interpolation-filters=\"sRGB\" x=\"0\" y=\"0\" width=\"1\" height=\"1\"><feFlood flood-opacity=\"0\" result=\"BackgroundImageFix\"/><feBlend mode=\"normal\" in=\"SourceGraphic\" in2=\"BackgroundImageFix\" result=\"shape\"/><feColorMatrix in=\"SourceAlpha\" type=\"matrix\" result=\"hardAlpha\" values=\"0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0\"/><feOffset dy=\"11\" dx=\"11\"/><feGaussianBlur stdDeviation=\"11\"/><feComposite in2=\"hardAlpha\" operator=\"arithmetic\" k2=\"-1\" k3=\"1\"/><feColorMatrix type=\"matrix\" values=\"0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.4955320656299591 0\"/><feBlend mode=\"normal\" in2=\"shape\" result=\"effect1_innerShadow\"/></filter><clipPath id=\"bgblur_master_svg5_3268_62857_clip_path\" clipPathUnits=\"userSpaceOnUse\"><path d=\"M15.0045965258,24.57170737C14.949247476,24.15431985,15.40499395,23.8540279,15.76669747,24.074280955C19.539854,26.3719568,24.080579800000002,26.5022397,26.419876000000002,26.1234941C29.67546,25.5963557,33.452315999999996,25.5497012,36.138931,26.6087356C39.4804,27.925914,42.071461,31.69033,40.55727,35.488797C37.946526,42.038303,28.923451999999997,40.763771,22.042253,36.073358C16.5966806,32.3614388,15.30859572,26.8660448,15.0045965258,24.57170737Z\" fill-rule=\"evenodd\" clip-rule=\"evenodd\"/></clipPath><filter id=\"bgblur_master_svg6_3268_62857_filter\" filterUnits=\"userSpaceOnUse\" x=\"-31.971908569335938\" y=\"-22.971908569335938\" width=\"119.94381713867188\" height=\"109.94381713867188\" color-interpolation-filters=\"sRGB\"><feGaussianBlur stdDeviation=\"7.828651428222656\"/></filter><g id=\"bgblur_master_svg7_3268_62857_backdrop\"><use xlink:href=\"#bgblur_master_svg3_3268_62855_backdrop\"/><g clip-path=\"url(#bgblur_master_svg1_3268_62855_clip_path)\"><use xlink:href=\"#bgblur_master_svg3_3268_62855_backdrop\" filter=\"url(#bgblur_master_svg2_3268_62855_filter)\"/></g><path d=\"M48.630262,21.820764099999998C49.044478999999995,21.9286311,49.135435,22.4868076,48.776087000000004,22.7206311C47.88632,23.2997308,46.891857,23.4876232,45.730719,24.1925125C42.386747,26.2225695,42.986603,30.352956,41.300339,34.688158C39.505246,39.303114,32.1418066,42.660925,24.29495615,41.889431C23.973180084,41.857754,23.88967391,41.430119000000005,24.16998652,41.2679C27.473074,39.356798,28.3786478,32.657849,31.6693206,26.386954799999998C35.185187,19.68667406,38.904896,18.45995331,42.575693,19.18284808C44.915022,19.643576799999998,46.505693,21.2675059,48.630262,21.820764099999998Z\" fill-rule=\"evenodd\" fill=\"#389BFF\" fill-opacity=\"1\" filter=\"url(#master_svg4_3268_62855)\"/></g><linearGradient x1=\"0.84342360496521\" y1=\"0.671221911907196\" x2=\"0.17113944530577055\" y2=\"0.1232775575840046\" id=\"master_svg8_3268_63061\"><stop offset=\"0%\" stop-color=\"#FFFFFF\" stop-opacity=\"0.00009999999747378752\"/><stop offset=\"100%\" stop-color=\"#FFFFFF\" stop-opacity=\"0.6021890640258789\"/></linearGradient></defs><g clip-path=\"url(#master_svg0_3268_63301)\"><use xlink:href=\"#bgblur_master_svg7_3268_62857_backdrop\"/><g clip-path=\"url(#bgblur_master_svg5_3268_62857_clip_path)\"><use xlink:href=\"#bgblur_master_svg7_3268_62857_backdrop\" filter=\"url(#bgblur_master_svg6_3268_62857_filter)\"/></g><path d=\"M15.0045965258,24.57170737C14.949247476,24.15431985,15.40499395,23.8540279,15.76669747,24.074280955C19.539854,26.3719568,24.080579800000002,26.5022397,26.419876000000002,26.1234941C29.67546,25.5963557,33.452315999999996,25.5497012,36.138931,26.6087356C39.4804,27.925914,42.071461,31.69033,40.55727,35.488797C37.946526,42.038303,28.923451999999997,40.763771,22.042253,36.073358C16.5966806,32.3614388,15.30859572,26.8660448,15.0045965258,24.57170737Z\" fill-rule=\"evenodd\" fill=\"#389BFF\" fill-opacity=\"1\"/><path d=\"M15.0045965258,24.57170737C14.949247476,24.15431985,15.40499395,23.8540279,15.76669747,24.074280955C19.539854,26.3719568,24.080579800000002,26.5022397,26.419876000000002,26.1234941C29.67546,25.5963557,33.452315999999996,25.5497012,36.138931,26.6087356C39.4804,27.925914,42.071461,31.69033,40.55727,35.488797C37.946526,42.038303,28.923451999999997,40.763771,22.042253,36.073358C16.5966806,32.3614388,15.30859572,26.8660448,15.0045965258,24.57170737Z\" fill-rule=\"evenodd\" fill=\"url(#master_svg8_3268_63061)\" fill-opacity=\"1\"/></g></svg>";
+  const refreshIndicator=document.createElement('div');
+  refreshIndicator.className='note-refresh-indicator';
+  refreshIndicator.innerHTML='<div class="note-refresh-bird" aria-hidden="true">'+refreshBirdSvg+'</div><span class="note-refresh-label" aria-live="polite">下拉刷新</span>';
+  noteList.prepend(refreshIndicator);
+  const refreshBird=refreshIndicator.querySelector('.note-refresh-bird');
+  const refreshLabel=refreshIndicator.querySelector('.note-refresh-label');
+  const birdArt=refreshBird.querySelector('svg > g:last-child');
+  birdArt.classList.add('note-refresh-front-wing');
+  const refreshThreshold=72;
+  let refreshTouch=null;
+  let refreshTimer=0;
+  let refreshFinishing=false;
+  let refreshSuppressTapUntil=0;
+  const refreshAvailable=()=>!refreshFinishing&&noteList.scrollTop<=0&&
+    app.dataset.handwriteOpen!=='true'&&!app.dataset.referencePage&&
+    app.dataset.myPageOpen!=='true'&&!app.dataset.accessoryPage&&
+    app.dataset.menuOpen!=='true'&&app.dataset.filterOpen!=='true'&&
+    app.dataset.sidebarOpen!=='true';
+  const clearRefresh=()=>{
+    clearTimeout(refreshTimer);
+    refreshIndicator.classList.remove('is-flapping');
+    noteList.removeAttribute('data-refresh-active');
+    noteList.removeAttribute('data-refresh-settling');
+    noteList.style.removeProperty('--refresh-pull');
+    refreshBird.style.removeProperty('opacity');
+    refreshBird.style.removeProperty('transform');
+    refreshLabel.textContent='下拉刷新';
+    refreshFinishing=false;
+  };
+  const paintRefreshPull=distance=>{
+    const pull=Math.max(0,Math.min(refreshThreshold,distance));
+    noteList.dataset.refreshActive='true';
+    noteList.removeAttribute('data-refresh-settling');
+    noteList.style.setProperty('--refresh-pull',pull+'px');
+    refreshBird.style.opacity=String(.18+.82*(pull/refreshThreshold));
+    refreshBird.style.transform='translateX(-50%) scale('+Math.max(.2,pull/refreshThreshold)+')';
+    refreshLabel.textContent=pull>=refreshThreshold?'松手刷新':'下拉刷新';
+  };
+  const settleRefresh=()=>{
+    noteList.dataset.refreshSettling='true';
+    noteList.style.setProperty('--refresh-pull','0px');
+    refreshBird.style.opacity='0';
+    refreshBird.style.transform='translateX(-50%) scale(.2)';
+    refreshTimer=window.setTimeout(clearRefresh,320);
+  };
+  const finishRefresh=()=>{
+    refreshFinishing=true;
+    refreshSuppressTapUntil=Date.now()+2300;
+    noteList.style.setProperty('--refresh-pull',refreshThreshold+'px');
+    refreshBird.style.opacity='1';
+    refreshBird.style.transform='translateX(-50%) scale(1)';
+    refreshLabel.textContent='刷新中';
+    refreshIndicator.classList.add('is-flapping');
+    refreshTimer=window.setTimeout(()=>{
+      refreshIndicator.classList.remove('is-flapping');
+      refreshLabel.textContent='刷新成功';
+      refreshTimer=window.setTimeout(settleRefresh,750);
+    },800);
+  };
+  noteList.addEventListener('touchstart',event=>{
+    if(!refreshAvailable()||event.touches.length!==1)return;
+    const touch=event.touches[0];
+    refreshTouch={id:touch.identifier,startX:touch.clientX,startY:touch.clientY,lastY:touch.clientY,dragging:false};
+  },{passive:true});
+  noteList.addEventListener('touchmove',event=>{
+    const state=refreshTouch;
+    if(!state||refreshFinishing||noteList.scrollTop>0)return;
+    const touch=[...event.touches].find(item=>item.identifier===state.id);
+    if(!touch)return;
+    state.lastY=touch.clientY;
+    const delta=touch.clientY-state.startY;
+    if(!state.dragging&&Math.abs(touch.clientX-state.startX)>Math.abs(delta)){refreshTouch=null;return;}
+    if(delta<=0&&!state.dragging)return;
+    if(delta>4){state.dragging=true;refreshSuppressTapUntil=Date.now()+500;}
+    if(state.dragging){
+      if(event.cancelable)event.preventDefault();
+      paintRefreshPull(delta);
+    }
+  },{passive:false});
+  noteList.addEventListener('touchend',event=>{
+    const state=refreshTouch;
+    refreshTouch=null;
+    if(!state?.dragging)return;
+    refreshSuppressTapUntil=Date.now()+500;
+    const released=state.lastY-state.startY>=refreshThreshold;
+    if(released)finishRefresh();
+    else settleRefresh();
+  },{passive:true});
+  noteList.addEventListener('touchcancel',()=>{
+    if(refreshTouch?.dragging){
+      refreshTouch=null;
+      refreshSuppressTapUntil=Date.now()+500;
+      settleRefresh();
+    }else refreshTouch=null;
+  },{passive:true});
   let noteCards=[...noteList.querySelectorAll(':scope > [data-note-type]')];
   const noteCardTemplate=noteCards.find(card=>card.dataset.noteType==='笔记')||noteCards[0];
   const monthHeaders=[...noteList.querySelectorAll(':scope > .n1-text-2,:scope > .n1-text-5')];
@@ -3993,7 +4100,8 @@ body { background:rgb(242,241,246); overflow:hidden }
     if(e.key==='Enter'||e.key===' '){e.preventDefault();openHandwrite(true)}
   });
   const noteListBlocked=()=>app.dataset.menuOpen==='true'||app.dataset.filterOpen==='true'||
-    app.dataset.sidebarOpen==='true'||app.dataset.handwriteOpen==='true';
+    app.dataset.sidebarOpen==='true'||app.dataset.handwriteOpen==='true'||
+    refreshTouch?.dragging||refreshFinishing||Date.now()<refreshSuppressTapUntil;
   const openNoteCard=card=>{
     if(!card||!isOpenableNote(card)||noteListBlocked())return;
     openHandwrite(true,card);
@@ -4071,7 +4179,7 @@ body { background:rgb(242,241,246); overflow:hidden }
     const card=touch?cardFromPoint(touch.clientX,touch.clientY):null;
     globalTouchStart=touch&&card?{card,x:touch.clientX,y:touch.clientY}:null;
     if(globalTouchTimer)clearTimeout(globalTouchTimer);
-    if(globalTouchStart){
+    if(globalTouchStart&&!refreshAvailable()){
       const start=globalTouchStart;
       globalTouchTimer=setTimeout(()=>{
         globalTouchTimer=0;
