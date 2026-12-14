@@ -2350,6 +2350,7 @@ body { background:rgb(242,241,246); overflow:hidden }
   [...birdArt.children].slice(1).forEach(layer=>frontWing.append(layer));
   birdArt.replaceChildren(rearWing,birdBody,frontWing);
   const refreshThreshold=72;
+  const refreshMaxPull=260;
   let refreshTouch=null;
   let refreshTimer=0;
   let refreshFinishing=false;
@@ -2372,7 +2373,7 @@ body { background:rgb(242,241,246); overflow:hidden }
     refreshFinishing=false;
   };
   const paintRefreshPull=distance=>{
-    const pull=Math.max(0,distance);
+    const pull=Math.min(refreshMaxPull,Math.max(0,distance));
     const progress=Math.min(1,pull/refreshThreshold);
     noteList.dataset.refreshActive='true';
     noteList.removeAttribute('data-refresh-settling');
@@ -2396,7 +2397,8 @@ body { background:rgb(242,241,246); overflow:hidden }
     noteList.style.setProperty('--refresh-pull',refreshThreshold+'px');
     refreshBird.style.opacity='1';
     refreshBird.style.transform='translateX(-50%) scale(1)';
-    refreshLabel.textContent='';
+    refreshLabel.textContent='已刷新';
+    refreshLabel.style.opacity='1';
     refreshIndicator.classList.add('is-flapping');
     refreshTimer=window.setTimeout(()=>{
       refreshIndicator.classList.remove('is-flapping');
