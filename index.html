@@ -315,10 +315,10 @@ body { background:rgb(242,241,246); overflow:hidden }
 #note-1 .note-refresh-bird { position:absolute; top:0; left:50%; width:64px; height:58px; opacity:var(--refresh-bird-opacity, 0); transform:translateX(-50%) scale(var(--refresh-bird-scale, .2)); transform-origin:50% 50%; }
 #note-1 .note-refresh-bird svg { display:block; width:64px; height:58px; }
 #note-1 .note-refresh-label { position:absolute; top:47px; left:0; right:0; color:#94C9FF; font:400 10px/14px "PingFang SC",sans-serif; text-align:center; }
-@keyframes note-refresh-rear-flap { 0%,100% { transform:rotate(0deg); } 50% { transform:rotate(-8deg); } }
-@keyframes note-refresh-front-flap { 0%,100% { transform:rotate(0deg); } 50% { transform:rotate(7deg); } }
-#note-1 .note-refresh-indicator.is-flapping .note-refresh-rear-wing { transform-origin:36px 31px; animation:note-refresh-rear-flap 380ms ease-in-out 2; }
-#note-1 .note-refresh-indicator.is-flapping .note-refresh-front-wing { transform-origin:37px 31px; animation:note-refresh-front-flap 380ms ease-in-out 2; }
+@keyframes note-refresh-rear-flap { 0%,100% { transform:rotate(0deg) scaleY(1); } 50% { transform:rotate(16deg) scaleY(.8); } }
+@keyframes note-refresh-front-flap { 0%,100% { transform:rotate(0deg) scaleY(1); } 50% { transform:rotate(22deg) scaleY(.7); } }
+#note-1 .note-refresh-indicator.is-flapping .note-refresh-rear-wing { transform-box:view-box; transform-origin:39px 33px; animation:note-refresh-rear-flap 380ms ease-in-out 2; }
+#note-1 .note-refresh-indicator.is-flapping .note-refresh-front-wing { transform-box:view-box; transform-origin:39px 34px; animation:note-refresh-front-flap 380ms ease-in-out 2; }
 .n1-screen-1::after { content:""; display:block; position:absolute; left:0; right:0; bottom:0; height:20px; background:#fff; z-index:13; pointer-events:none; }
 .note-list::-webkit-scrollbar { display:none }
 .note-screen > [data-name="导航栏"] { pointer-events:none }
@@ -2337,7 +2337,16 @@ body { background:rgb(242,241,246); overflow:hidden }
   const refreshBird=refreshIndicator.querySelector('.note-refresh-bird');
   const refreshLabel=refreshIndicator.querySelector('.note-refresh-label');
   const birdArt=refreshBird.querySelector('svg > g:last-child');
-  birdArt.classList.add('note-refresh-front-wing');
+  // Separate the original SVG layers so only the wings flap.
+  const birdBackdrop=refreshBird.querySelector('#bgblur_master_svg7_3268_62857_backdrop');
+  const rearWing=birdBackdrop.firstElementChild.cloneNode(true);
+  rearWing.classList.add('note-refresh-rear-wing');
+  const birdBody=document.createElementNS('http://www.w3.org/2000/svg','g');
+  [...birdBackdrop.children].slice(1).forEach(layer=>birdBody.append(layer.cloneNode(true)));
+  const frontWing=document.createElementNS('http://www.w3.org/2000/svg','g');
+  frontWing.classList.add('note-refresh-front-wing');
+  [...birdArt.children].slice(1).forEach(layer=>frontWing.append(layer));
+  birdArt.replaceChildren(rearWing,birdBody,frontWing);
   const refreshThreshold=72;
   let refreshTouch=null;
   let refreshTimer=0;
@@ -2360,12 +2369,13 @@ body { background:rgb(242,241,246); overflow:hidden }
     refreshFinishing=false;
   };
   const paintRefreshPull=distance=>{
-    const pull=Math.max(0,Math.min(refreshThreshold,distance));
+    const pull=Math.max(0,distance);
+    const progress=Math.min(1,pull/refreshThreshold);
     noteList.dataset.refreshActive='true';
     noteList.removeAttribute('data-refresh-settling');
     noteList.style.setProperty('--refresh-pull',pull+'px');
-    refreshBird.style.opacity=String(.18+.82*(pull/refreshThreshold));
-    refreshBird.style.transform='translateX(-50%) scale('+Math.max(.2,pull/refreshThreshold)+')';
+    refreshBird.style.opacity=String(.18+.82*progress);
+    refreshBird.style.transform='translateX(-50%) scale('+Math.max(.2,progress)+')';
     refreshLabel.textContent=pull>=refreshThreshold?'松手刷新':'下拉刷新';
   };
   const settleRefresh=()=>{
@@ -2378,6 +2388,7 @@ body { background:rgb(242,241,246); overflow:hidden }
   const finishRefresh=()=>{
     refreshFinishing=true;
     refreshSuppressTapUntil=Date.now()+2300;
+    noteList.dataset.refreshSettling='true';
     noteList.style.setProperty('--refresh-pull',refreshThreshold+'px');
     refreshBird.style.opacity='1';
     refreshBird.style.transform='translateX(-50%) scale(1)';
