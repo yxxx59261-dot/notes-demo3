@@ -2368,21 +2368,8 @@ body { background:rgb(242,241,246); overflow:hidden }
     canvas.height=Math.round(58*pixelRatio);
     refreshBird.append(canvas);
     const context=canvas.getContext('2d');
-    const texture=document.createElement('canvas');
-    texture.width=256;
-    texture.height=232;
-    const textureContext=texture.getContext('2d',{willReadFrequently:true});
-    const source=new Image();
     let frame=0;
     let generation=0;
-    const ready=new Promise(resolve=>{
-      source.onload=()=>{
-        textureContext.drawImage(source,0,0,256,232);
-        resolve(true);
-      };
-      source.onerror=()=>resolve(false);
-      source.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(refreshBirdSvgReference);
-    });
     const smooth=value=>{
       const t=Math.max(0,Math.min(1,value));
       return t*t*(3-2*t);
@@ -2393,46 +2380,17 @@ body { background:rgb(242,241,246); overflow:hidden }
       refreshBird.classList.remove('is-liquid');
       context.clearRect(0,0,canvas.width,canvas.height);
     };
-    const play=async onComplete=>{
+    const play=onComplete=>{
       cancel();
       const currentGeneration=generation;
-      const loaded=await ready;
-      if(currentGeneration!==generation)return;
-      if(!loaded){onComplete();return;}
-      const ringStartAngle=-Math.PI/3;
+      const ringStartAngle=-Math.PI/6;
       const ringSpan=Math.PI*2;
       const ringScale=2/3;
       const ringRadius=15.3*ringScale;
       const ringWidth=3.2*ringScale;
-      const birdHead={x:32+(49-32)*ringScale,y:28+(22-28)*ringScale};
-      const intake={x:32+Math.cos(ringStartAngle)*ringRadius,y:28+Math.sin(ringStartAngle)*ringRadius};
-      const birdMouth=filled=>({
-        x:birdHead.x+(intake.x-birdHead.x)*filled,
-        y:birdHead.y+(intake.y-birdHead.y)*filled
-      });
-      const drawDrainingBird=progress=>{
-        // The beak-side slices begin first; neighboring slices follow into the inlet
-        // so the whole bird flows away as one connected shape instead of being wiped out.
-        for(let sourceX=14;sourceX<51;sourceX+=.5){
-          const slice=Math.min(.5,51-sourceX);
-          const fromHead=(50-sourceX)/36;
-          const absorbed=smooth(Math.max(0,Math.min(1,(progress-.08-fromHead*.38)/.54)));
-          if(absorbed>=.999)continue;
-          const baseX=32+(sourceX-32)*ringScale;
-          const baseY=28+(29-28)*ringScale;
-          const destinationX=intake.x+(sourceX-32)*.045;
-          const destinationY=intake.y+(sourceX-32)*.075;
-          const x=baseX+(destinationX-baseX)*absorbed;
-          const centerY=baseY+(destinationY-baseY)*absorbed;
-          const shrink=1-.94*absorbed;
-          const alpha=1-.72*absorbed;
-          context.globalAlpha=alpha;
-          context.drawImage(texture,sourceX*4,0,slice*4,232,x,centerY-(58*ringScale*shrink)/2,(slice*ringScale+.28)*shrink,58*ringScale*shrink);
-        }
-        context.globalAlpha=1;
-      };
+      const ringCenter={x:32,y:28};
       const createBirdGradient=rotation=>{
-        const gradient=context.createConicGradient(ringStartAngle+rotation,32,28);
+        const gradient=context.createConicGradient(ringStartAngle+rotation,ringCenter.x,ringCenter.y);
         gradient.addColorStop(0,'#B2C5FF');
         gradient.addColorStop(.025,'#DCE5FF');
         gradient.addColorStop(.12,'#A9BEFF');
@@ -2441,108 +2399,16 @@ body { background:rgb(242,241,246); overflow:hidden }
         gradient.addColorStop(1,'#B2C5FF');
         return gradient;
       };
-      const createFlowGradient=()=>{
-        const gradient=context.createLinearGradient(43,24,intake.x,intake.y);
-        gradient.addColorStop(0,'#B2C5FF');
-        gradient.addColorStop(.52,'#91AAFF');
-        gradient.addColorStop(1,'#698EFF');
-        return gradient;
-      };
-      const drawLiquidThread=(progress,elapsed,rotation,opacity=1)=>{
-        const filled=smooth(Math.max(0,Math.min(1,progress)));
-        const ringProgress=filled;
-        const mouth=birdMouth(filled);
-        const flowAlpha=smooth(filled/.08)*smooth((1-filled)/.12);
-        const flowPoints=[];
-        for(let i=0;i<=24;i++){
-          const t=i/24,u=1-t;
-          flowPoints.push({
-            x:u*u*u*mouth.x+3*u*u*t*(mouth.x+2)+3*u*t*t*(intake.x+1)+t*t*t*intake.x,
-            y:u*u*u*mouth.y+3*u*u*t*(mouth.y-3)+3*u*t*t*(intake.y+2)+t*t*t*intake.y
-          });
-        }
-        const ringPoints=[];
-        const ringClosed=ringProgress>=.999;
-        if(ringProgress>0){
-          const ringSteps=Math.max(2,Math.ceil(160*ringProgress));
-          const last=ringClosed?ringSteps-1:ringSteps;
-          for(let i=0;i<=last;i++){
-            const angle=ringStartAngle+rotation+(ringProgress*ringSpan*i/ringSteps);
-            ringPoints.push({x:32+Math.cos(angle)*ringRadius,y:28+Math.sin(angle)*ringRadius});
-          }
-        }
-        context.globalAlpha=opacity*flowAlpha;
-        if(flowPoints.length>1){
-          const widths=[];
-          const left=[];
-          const right=[];
-          for(let i=0;i<flowPoints.length;i++){
-            const previous=flowPoints[Math.max(0,i-1)];
-            const next=flowPoints[Math.min(flowPoints.length-1,i+1)];
-            const dx=next.x-previous.x,dy=next.y-previous.y;
-            const length=Math.max(.001,Math.hypot(dx,dy));
-            const t=i/(flowPoints.length-1);
-            const ripple=Math.sin(t*Math.PI*2.2-elapsed*.0018)*Math.sin(Math.PI*t);
-            const width=6.8-4.65*t+.55*ripple;
-            widths.push(width);
-            const nx=-dy/length,ny=dx/length;
-            left.push({x:flowPoints[i].x+nx*width*.5,y:flowPoints[i].y+ny*width*.5});
-            right.push({x:flowPoints[i].x-nx*width*.5,y:flowPoints[i].y-ny*width*.5});
-          }
-          context.fillStyle=createFlowGradient();
-          context.beginPath();
-          context.moveTo(left[0].x,left[0].y);
-          for(let i=1;i<left.length;i++)context.lineTo(left[i].x,left[i].y);
-          for(let i=right.length-1;i>=0;i--)context.lineTo(right[i].x,right[i].y);
-          context.closePath();
-          context.fill();
-          // Round only the bird-side end; the ring covers the flow's intake end.
-          context.fillStyle=createFlowGradient();
-          context.beginPath();
-          context.arc(flowPoints[0].x,flowPoints[0].y,widths[0]*.5,0,Math.PI*2);
-          context.fill();
-        }
-        context.globalAlpha=opacity;
-        if(ringPoints.length>1){
-          const ringGradient=createBirdGradient(rotation);
-          context.strokeStyle=ringGradient;
-          context.lineWidth=ringWidth;
-          // The fixed start is where the liquid enters the ring, so leave it open
-          // for the stream to join. Keep a rounded cap only on the growing end.
-          context.lineCap='butt';
-          context.lineJoin='round';
-          context.beginPath();
-          context.moveTo(ringPoints[0].x,ringPoints[0].y);
-          for(let i=1;i<ringPoints.length;i++)context.lineTo(ringPoints[i].x,ringPoints[i].y);
-          if(ringClosed)context.closePath();
-          context.stroke();
-          if(!ringClosed){
-            const growingEnd=ringPoints[ringPoints.length-1];
-            context.fillStyle=ringGradient;
-            context.beginPath();
-            context.arc(growingEnd.x,growingEnd.y,ringWidth*.5,0,Math.PI*2);
-            context.fill();
-          }
-        }
-        context.globalAlpha=1;
-      };
-      const drawSpinner=(rotation,opacity)=>{
-        context.globalAlpha=opacity;
-        context.lineWidth=ringWidth;
-        context.lineCap='butt';
-        context.strokeStyle='#B2C5FF';
-        context.beginPath();
-        context.arc(32,28,ringRadius,0,Math.PI*2);
-        context.stroke();
+      const drawSpinner=rotation=>{
         context.strokeStyle=createBirdGradient(rotation);
+        context.lineWidth=ringWidth;
         context.lineCap='round';
         context.beginPath();
         const start=ringStartAngle+rotation;
-        context.arc(32,28,ringRadius,start,start+ringSpan*.32);
+        context.arc(ringCenter.x,ringCenter.y,ringRadius,start,start+ringSpan);
+        context.closePath();
         context.stroke();
-        context.globalAlpha=1;
       };
-      const morphDuration=2200;
       const rotationDuration=2550;
       let started;
       refreshBird.classList.add('is-liquid');
@@ -2550,23 +2416,14 @@ body { background:rgb(242,241,246); overflow:hidden }
         if(currentGeneration!==generation)return;
         if(started===undefined)started=time;
         const elapsed=time-started;
-        const progress=Math.min(1,elapsed/morphDuration);
-        const rotation=smooth((elapsed-morphDuration)/rotationDuration)*Math.PI*6;
-        const spinnerMix=smooth((elapsed-morphDuration)/220);
+        const rotation=smooth(elapsed/rotationDuration)*Math.PI*6;
         context.setTransform(pixelRatio,0,0,pixelRatio,0,0);
         context.clearRect(0,0,64,58);
-        if(progress<1){
-          drawDrainingBird(smooth(progress));
-        }
-        if(progress<1)drawLiquidThread(progress,elapsed,0);
-        else{
-          drawLiquidThread(1,elapsed,0,1-spinnerMix);
-          drawSpinner(rotation,spinnerMix);
-        }
-        if(elapsed<morphDuration+rotationDuration)frame=requestAnimationFrame(draw);
+        drawSpinner(rotation);
+        if(elapsed<rotationDuration)frame=requestAnimationFrame(draw);
         else onComplete();
       };
-      frame=requestAnimationFrame(draw);
+      draw(performance.now());
     };
     return {play,cancel};
   };
