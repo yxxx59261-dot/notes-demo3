@@ -2396,130 +2396,88 @@ body { background:rgb(242,241,246); overflow:hidden }
       if(currentGeneration!==generation)return;
       if(!loaded){onComplete();return;}
       const pixels=textureContext.getImageData(0,0,256,232).data;
-      const columns=[];
-      let totalMass=0;
-      for(let x=14;x<=51;x++){
-        let mass=0;
-        const color=[0,0,0];
-        let top=58;
-        let bottom=0;
-        for(let y=14;y<=44;y++){
+      const strands=[];
+      let minX=51,maxX=14;
+      const colors=[];
+      for(let y=15;y<45;y+=1){
+        for(let x=14;x<52;x+=1){
           const alpha=pixels[(y*4*256+x*4)*4+3]/255;
-          mass+=alpha;
-          for(let channel=0;channel<3;channel++)color[channel]+=pixels[(y*4*256+x*4)*4+channel]*alpha;
-          if(alpha>.025){top=Math.min(top,y);bottom=Math.max(bottom,y+1);}
+          if(alpha>.2){minX=Math.min(minX,x);maxX=Math.max(maxX,x);}
         }
-        columns[x]={mass,top,bottom,color:color.map(value=>value/Math.max(.001,mass))};
-        totalMass+=mass;
       }
-      let consumedMass=0;
-      for(let x=51;x>=14;x--){
-        const column=columns[x];
-        column.order=consumedMass/totalMass;
-        consumedMass+=column.mass;
-      }
-      const columnAt=x=>{
-        const index=Math.max(14,Math.min(50,Math.floor(x)));
-        const a=columns[index];
-        const b=columns[index+1];
-        const fraction=x-index;
-        return {
-          order:a.order+(b.order-a.order)*fraction,
-          top:a.top+(b.top-a.top)*fraction,
-          bottom:a.bottom+(b.bottom-a.bottom)*fraction
-        };
-      };
-      const cells=[];
-      const step=1.5;
-      for(let y=15;y<44;y+=step){
-        for(let x=14;x<51;x+=step){
-          let visible=false;
-          for(let py=Math.floor(y*4);py<Math.ceil((y+step)*4)&&!visible;py++){
-            for(let px=Math.floor(x*4);px<Math.ceil((x+step)*4);px++){
-              if(pixels[(py*256+px)*4+3]>0){visible=true;break;}
-            }
-          }
-          if(visible)cells.push([{x,y},{x:x+step,y},{x:x+step,y:y+step},{x,y:y+step}]);
+      for(let y=17;y<=39;y+=3.7){
+        let sourceX=14;
+        for(let x=51;x>=14;x-=.5){
+          const sampleX=Math.round(x*4),sampleY=Math.round(y*4);
+          if(pixels[(sampleY*256+sampleX)*4+3]>48){sourceX=x;break;}
         }
+        const offset=(Math.round(y*4)*256+Math.round(sourceX*4))*4;
+        const order=(y-17)/22;
+        strands.push({x:sourceX,y,order,color:'rgb('+pixels[offset]+','+pixels[offset+1]+','+pixels[offset+2]+')',phase:order*.2});
+      }
+      for(let x=51;x>=14;x-=1){
+        const offset=(28*4*256+x*4)*4;
+        const alpha=pixels[offset+3];
+        if(alpha>0)colors.push({at:(51-x)/37,color:'rgb('+pixels[offset]+','+pixels[offset+1]+','+pixels[offset+2]+')'});
       }
       const ringStartAngle=-.36;
       const ringSpan=Math.PI*2;
-      const intake={x:32+Math.cos(ringStartAngle)*17,y:28+Math.sin(ringStartAngle)*17};
-      // Route every color through the same intake before it travels around the ring.
-      const position=(point,progress)=>{
-        const column=columnAt(point.x);
-        const order=Math.max(0,Math.min(1,column.order));
-        const local=Math.max(0,Math.min(1,(progress-order*.22)/(1-order*.22)));
-        const intakeProgress=smooth(Math.min(1,local/.46));
-        const ringProgress=smooth(Math.max(0,Math.min(1,(local-.42)/.58)));
-        const across=Math.max(0,Math.min(1,(point.y-column.top)/Math.max(2,column.bottom-column.top)));
-        const angle=ringStartAngle+order*ringSpan;
-        const radius=17+(across-.5)*3.6;
-        const destination={x:32+Math.cos(angle)*radius,y:28+Math.sin(angle)*radius};
-        const atIntake={x:intake.x,y:intake.y+(across-.5)*1.2};
-        const inTube={x:atIntake.x+(destination.x-atIntake.x)*ringProgress,y:atIntake.y+(destination.y-atIntake.y)*ringProgress};
-        const bend=Math.sin(intakeProgress*Math.PI);
-        const entering={x:point.x+(atIntake.x-point.x)*intakeProgress,y:point.y+(atIntake.y-point.y)*intakeProgress};
-        return {
-          x:entering.x+(inTube.x-atIntake.x)*ringProgress+bend*(7+3*Math.sin(order*8+progress*10)),
-          y:entering.y+(inTube.y-atIntake.y)*ringProgress-bend*(4+2*Math.sin(order*10-progress*8))
+      const ringRadius=15.3;
+      const intake={x:32+Math.cos(ringStartAngle)*ringRadius,y:28+Math.sin(ringStartAngle)*ringRadius};
+      const drawStrands=progress=>{
+        const pointOnRoute=(strand,value)=>{
+          if(value<.68){
+            const t=value/.68,u=1-t;
+            const control={x:(strand.x+intake.x)*.5+2,y:(strand.y+intake.y)*.5-2};
+            return {x:u*u*strand.x+2*u*t*control.x+t*t*intake.x,y:u*u*strand.y+2*u*t*control.y+t*t*intake.y};
+          }
+          const around=Math.max(0,Math.min(1,(value-.68)/.32));
+          const angle=ringStartAngle+strand.order*ringSpan*around;
+          return {x:32+Math.cos(angle)*ringRadius,y:28+Math.sin(angle)*ringRadius};
         };
-      };
-      const triangle=(sourcePoints,targetPoints)=>{
-        const [a,b,c]=sourcePoints;
-        const [p,q,r]=targetPoints;
-        const determinant=(b.x-a.x)*(c.y-a.y)-(c.x-a.x)*(b.y-a.y);
-        const m11=((q.x-p.x)*(c.y-a.y)-(r.x-p.x)*(b.y-a.y))/determinant;
-        const m12=((q.y-p.y)*(c.y-a.y)-(r.y-p.y)*(b.y-a.y))/determinant;
-        const m21=((r.x-p.x)*(b.x-a.x)-(q.x-p.x)*(c.x-a.x))/determinant;
-        const m22=((r.y-p.y)*(b.x-a.x)-(q.y-p.y)*(c.x-a.x))/determinant;
-        const center={x:(p.x+q.x+r.x)/3,y:(p.y+q.y+r.y)/3};
-        const edge=point=>{
-          const dx=point.x-center.x;
-          const dy=point.y-center.y;
-          const length=Math.max(.001,Math.hypot(dx,dy));
-          return {x:point.x+dx/length*.16,y:point.y+dy/length*.16};
-        };
-        const outline=[p,q,r].map(edge);
-        context.save();
-        context.beginPath();
-        context.moveTo(outline[0].x,outline[0].y);
-        context.lineTo(outline[1].x,outline[1].y);
-        context.lineTo(outline[2].x,outline[2].y);
-        context.closePath();
-        context.clip();
-        context.transform(m11,m12,m21,m22,p.x-m11*a.x-m21*a.y,p.y-m12*a.x-m22*a.y);
-        context.drawImage(texture,0,0,64,58);
-        context.restore();
+        for(const strand of strands){
+          const local=Math.max(0,Math.min(1,(progress-strand.phase)/.62));
+          if(local<=.01||local>=1)continue;
+          const head=smooth(local);
+          const tail=Math.max(0,head-.16);
+          const alpha=smooth(Math.min(1,local/.12))*smooth(Math.min(1,(1-local)/.18))*.62;
+          context.globalAlpha=alpha;
+          context.strokeStyle=strand.color;
+          context.lineWidth=.58;
+          context.lineCap='round';
+          context.lineJoin='round';
+          context.beginPath();
+          for(let sample=0;sample<=12;sample++){
+            const value=tail+(head-tail)*sample/12;
+            const point=pointOnRoute(strand,value);
+            if(sample===0)context.moveTo(point.x,point.y);
+            else context.lineTo(point.x,point.y);
+          }
+          context.stroke();
+          context.globalAlpha=1;
+        }
       };
       const drawRing=progress=>{
         const filled=smooth(Math.max(0,Math.min(1,progress)));
-        if(filled===0)return;
-        const colorAt=order=>{
-          let x=51;
-          while(x>14&&columns[x].order<order)x--;
-          const a=columns[x];
-          const b=columns[Math.min(51,x+1)];
-          const mix=Math.max(0,Math.min(1,(order-b.order)/Math.max(.001,a.order-b.order)));
-          return 'rgb('+a.color.map((value,index)=>Math.round(b.color[index]+(value-b.color[index])*mix)).join(',')+')';
-        };
-        context.lineWidth=3.6;
-        context.lineCap='butt';
-        for(let order=0;order<filled;order+=1/100){
-          const end=Math.min(filled,order+1/100);
-          const startAngle=ringStartAngle+order*ringSpan;
-          const endAngle=ringStartAngle+end*ringSpan;
-          const gradient=context.createLinearGradient(32+Math.cos(startAngle)*17,28+Math.sin(startAngle)*17,32+Math.cos(endAngle)*17,28+Math.sin(endAngle)*17);
-          gradient.addColorStop(0,colorAt(order));
-          gradient.addColorStop(1,colorAt(end));
-          context.strokeStyle=gradient;
-          context.beginPath();
-          context.arc(32,28,17,startAngle-.012,endAngle+.012);
-          context.stroke();
+        if(filled<=0)return;
+        const gradient=context.createConicGradient(ringStartAngle,32,28);
+        gradient.addColorStop(0,'#4169E1');
+        for(const item of colors)gradient.addColorStop(Math.max(0,Math.min(.99,item.at)),item.color);
+        gradient.addColorStop(1,'#4169E1');
+        context.strokeStyle=gradient;
+        context.lineWidth=3.2;
+        context.beginPath();
+        if(filled>=.999){
+          context.lineCap='butt';
+          context.arc(32,28,ringRadius,0,Math.PI*2);
+        }else{
+          context.lineCap='round';
+          context.arc(32,28,ringRadius,ringStartAngle,ringStartAngle+ringSpan*filled);
         }
+        context.stroke();
       };
-      const morphDuration=1350;
-      const rotationDuration=1000;
+      const morphDuration=2200;
+      const rotationDuration=2550;
       let started;
       refreshBird.classList.add('is-liquid');
       const draw=time=>{
@@ -2527,19 +2485,26 @@ body { background:rgb(242,241,246); overflow:hidden }
         if(started===undefined)started=time;
         const elapsed=time-started;
         const progress=Math.min(1,elapsed/morphDuration);
-        const rotation=Math.max(0,Math.min(1,(elapsed-morphDuration)/rotationDuration))*Math.PI*2;
+        const rotation=smooth((elapsed-morphDuration)/rotationDuration)*Math.PI*6;
         context.setTransform(pixelRatio,0,0,pixelRatio,0,0);
         context.clearRect(0,0,64,58);
+        if(progress<1)context.drawImage(texture,0,0,64,58);
+        if(progress>0&&progress<1){
+          const edge=maxX-(maxX-minX)*progress;
+          context.save();
+          context.globalCompositeOperation='destination-out';
+          const wipe=context.createLinearGradient(edge-1,0,edge+1.5,0);
+          wipe.addColorStop(0,'rgba(0,0,0,0)');
+          wipe.addColorStop(1,'rgba(0,0,0,1)');
+          context.fillStyle=wipe;
+          context.fillRect(edge-1,0,64-edge+1,58);
+          context.restore();
+        }
+        drawStrands(progress);
         context.save();
         context.translate(32,28);
         context.rotate(rotation);
         context.translate(-32,-28);
-        for(const cell of cells){
-          if(progress>=1)continue;
-          const target=cell.map(point=>position(point,progress));
-          triangle([cell[0],cell[1],cell[2]],[target[0],target[1],target[2]]);
-          triangle([cell[0],cell[2],cell[3]],[target[0],target[2],target[3]]);
-        }
         drawRing(progress);
         context.restore();
         if(elapsed<morphDuration+rotationDuration)frame=requestAnimationFrame(draw);
@@ -2603,9 +2568,7 @@ body { background:rgb(242,241,246); overflow:hidden }
       refreshLabel.textContent='';
       refreshLabel.style.opacity='0';
       liquidRefresh.play(()=>{
-        refreshLabel.textContent='已刷新';
-        refreshLabel.style.opacity='1';
-        refreshTimer=window.setTimeout(settleRefresh,750);
+          refreshTimer=window.setTimeout(settleRefresh,500);
       });
       return;
     }
