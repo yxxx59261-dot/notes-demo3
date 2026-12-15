@@ -310,17 +310,21 @@ body { background:rgb(242,241,246); overflow:hidden }
 .note-list { position:relative; z-index:1; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:none; touch-action:manipulation; -webkit-overflow-scrolling:touch; }
 #note-1 .note-list[data-refresh-active="true"] { padding-top:calc(28px + var(--refresh-pull, 0px)); }
 #note-1 .note-list[data-refresh-active="true"] { z-index:4; }
+#note-1 .note-list[data-refresh-mouse-dragging="true"] { cursor:grabbing; user-select:none; -webkit-user-select:none; }
 #note-1 .note-list[data-refresh-settling="true"] { transition:padding-top 300ms cubic-bezier(.2,.8,.2,1); }
 #note-1 .note-refresh-indicator { position:absolute; top:calc((var(--refresh-pull, 0px) - 72px) / 2); left:0; right:0; height:72px; opacity:0; pointer-events:none; z-index:3; }
 #note-1 .note-list[data-refresh-settling="true"] .note-refresh-indicator { transition:top 300ms cubic-bezier(.2,.8,.2,1); }
 #note-1 .note-list[data-refresh-active="true"] .note-refresh-indicator { opacity:1; }
 #note-1 .note-refresh-bird { position:absolute; top:0; left:50%; width:64px; height:58px; opacity:var(--refresh-bird-opacity, 0); transform:translateX(-50%) scale(var(--refresh-bird-scale, .2)); transform-origin:50% 50%; }
 #note-1 .note-refresh-bird svg { display:block; width:64px; height:58px; }
+#note-1 .note-refresh-liquid { position:absolute; inset:0; width:64px; height:58px; display:none; }
+#note-1 .note-refresh-bird.is-liquid > svg { visibility:hidden; }
+#note-1 .note-refresh-bird.is-liquid > .note-refresh-liquid { display:block; }
 #note-1 .note-refresh-label { position:absolute; top:47px; left:0; right:0; color:#4169E1; font:600 10px/14px "PingFang SC",sans-serif; text-align:center; }
-@keyframes note-refresh-rear-flap { 0%,100% { transform:rotate(0deg) scaleY(1); } 50% { transform:rotate(16deg) scaleY(.8); } }
-@keyframes note-refresh-front-flap { 0%,100% { transform:rotate(0deg) scaleY(1); } 50% { transform:rotate(22deg) scaleY(.7); } }
-#note-1 .note-refresh-indicator.is-flapping .note-refresh-rear-wing { transform-box:view-box; transform-origin:39px 33px; animation:note-refresh-rear-flap 380ms ease-in-out 2; }
-#note-1 .note-refresh-indicator.is-flapping .note-refresh-front-wing { transform-box:view-box; transform-origin:39px 34px; animation:note-refresh-front-flap 380ms ease-in-out 2; }
+@keyframes note-refresh-rear-flap { 0%,100% { transform:rotate(0deg) scaleY(1); } 28% { transform:rotate(-8deg) scaleY(.9); } 55% { transform:rotate(14deg) scaleY(.72); } 78% { transform:rotate(3deg) scaleY(.92); } }
+@keyframes note-refresh-front-flap { 0%,100% { transform:rotate(0deg) scaleY(1); } 26% { transform:rotate(-10deg) scaleY(.92); } 52% { transform:rotate(18deg) scaleY(.68); } 76% { transform:rotate(5deg) scaleY(.9); } }
+#note-1 .note-refresh-indicator.is-flapping .note-refresh-rear-wing { transform-box:view-box; transform-origin:39px 33px; animation:note-refresh-rear-flap 420ms cubic-bezier(.22,.61,.36,1) 2; }
+#note-1 .note-refresh-indicator.is-flapping .note-refresh-front-wing { transform-box:view-box; transform-origin:39px 34px; animation:note-refresh-front-flap 420ms cubic-bezier(.22,.61,.36,1) 2; }
 .n1-screen-1::after { content:""; display:block; position:absolute; left:0; right:0; bottom:0; height:20px; background:#fff; z-index:13; pointer-events:none; }
 .note-list::-webkit-scrollbar { display:none }
 .note-screen > [data-name="导航栏"] { pointer-events:none }
@@ -2349,6 +2353,203 @@ body { background:rgb(242,241,246); overflow:hidden }
   frontWing.classList.add('note-refresh-front-wing');
   [...birdArt.children].slice(1).forEach(layer=>frontWing.append(layer));
   birdArt.replaceChildren(rearWing,birdBody,frontWing);
+  // Keep the wing animation available while trying the liquid version.
+  const refreshAnimationStyle='liquid-ring';
+  const createLiquidRefresh=()=>{
+    const canvas=document.createElement('canvas');
+    canvas.className='note-refresh-liquid';
+    canvas.setAttribute('aria-hidden','true');
+    const pixelRatio=Math.min(3,window.devicePixelRatio||1);
+    canvas.width=Math.round(64*pixelRatio);
+    canvas.height=Math.round(58*pixelRatio);
+    refreshBird.append(canvas);
+    const context=canvas.getContext('2d');
+    const texture=document.createElement('canvas');
+    texture.width=256;
+    texture.height=232;
+    const textureContext=texture.getContext('2d',{willReadFrequently:true});
+    const source=new Image();
+    let frame=0;
+    let generation=0;
+    const ready=new Promise(resolve=>{
+      source.onload=()=>{
+        textureContext.drawImage(source,0,0,256,232);
+        resolve(true);
+      };
+      source.onerror=()=>resolve(false);
+      source.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(refreshBirdSvg);
+    });
+    const smooth=value=>{
+      const t=Math.max(0,Math.min(1,value));
+      return t*t*(3-2*t);
+    };
+    const cancel=()=>{
+      generation++;
+      cancelAnimationFrame(frame);
+      refreshBird.classList.remove('is-liquid');
+      context.clearRect(0,0,canvas.width,canvas.height);
+    };
+    const play=async onComplete=>{
+      cancel();
+      const currentGeneration=generation;
+      const loaded=await ready;
+      if(currentGeneration!==generation)return;
+      if(!loaded){onComplete();return;}
+      const pixels=textureContext.getImageData(0,0,256,232).data;
+      const columns=[];
+      let totalMass=0;
+      for(let x=14;x<=51;x++){
+        let mass=0;
+        const color=[0,0,0];
+        let top=58;
+        let bottom=0;
+        for(let y=14;y<=44;y++){
+          const alpha=pixels[(y*4*256+x*4)*4+3]/255;
+          mass+=alpha;
+          for(let channel=0;channel<3;channel++)color[channel]+=pixels[(y*4*256+x*4)*4+channel]*alpha;
+          if(alpha>.025){top=Math.min(top,y);bottom=Math.max(bottom,y+1);}
+        }
+        columns[x]={mass,top,bottom,color:color.map(value=>value/Math.max(.001,mass))};
+        totalMass+=mass;
+      }
+      let consumedMass=0;
+      for(let x=51;x>=14;x--){
+        const column=columns[x];
+        column.order=consumedMass/totalMass;
+        consumedMass+=column.mass;
+      }
+      const columnAt=x=>{
+        const index=Math.max(14,Math.min(50,Math.floor(x)));
+        const a=columns[index];
+        const b=columns[index+1];
+        const fraction=x-index;
+        return {
+          order:a.order+(b.order-a.order)*fraction,
+          top:a.top+(b.top-a.top)*fraction,
+          bottom:a.bottom+(b.bottom-a.bottom)*fraction
+        };
+      };
+      const cells=[];
+      const step=1.5;
+      for(let y=15;y<44;y+=step){
+        for(let x=14;x<51;x+=step){
+          let visible=false;
+          for(let py=Math.floor(y*4);py<Math.ceil((y+step)*4)&&!visible;py++){
+            for(let px=Math.floor(x*4);px<Math.ceil((x+step)*4);px++){
+              if(pixels[(py*256+px)*4+3]>0){visible=true;break;}
+            }
+          }
+          if(visible)cells.push([{x,y},{x:x+step,y},{x:x+step,y:y+step},{x,y:y+step}]);
+        }
+      }
+      const ringStartAngle=-.36;
+      const ringSpan=Math.PI*2;
+      const intake={x:32+Math.cos(ringStartAngle)*17,y:28+Math.sin(ringStartAngle)*17};
+      // Route every color through the same intake before it travels around the ring.
+      const position=(point,progress)=>{
+        const column=columnAt(point.x);
+        const order=Math.max(0,Math.min(1,column.order));
+        const local=Math.max(0,Math.min(1,(progress-order*.22)/(1-order*.22)));
+        const intakeProgress=smooth(Math.min(1,local/.46));
+        const ringProgress=smooth(Math.max(0,Math.min(1,(local-.42)/.58)));
+        const across=Math.max(0,Math.min(1,(point.y-column.top)/Math.max(2,column.bottom-column.top)));
+        const angle=ringStartAngle+order*ringSpan;
+        const radius=17+(across-.5)*3.6;
+        const destination={x:32+Math.cos(angle)*radius,y:28+Math.sin(angle)*radius};
+        const atIntake={x:intake.x,y:intake.y+(across-.5)*1.2};
+        const inTube={x:atIntake.x+(destination.x-atIntake.x)*ringProgress,y:atIntake.y+(destination.y-atIntake.y)*ringProgress};
+        const bend=Math.sin(intakeProgress*Math.PI);
+        const entering={x:point.x+(atIntake.x-point.x)*intakeProgress,y:point.y+(atIntake.y-point.y)*intakeProgress};
+        return {
+          x:entering.x+(inTube.x-atIntake.x)*ringProgress+bend*(7+3*Math.sin(order*8+progress*10)),
+          y:entering.y+(inTube.y-atIntake.y)*ringProgress-bend*(4+2*Math.sin(order*10-progress*8))
+        };
+      };
+      const triangle=(sourcePoints,targetPoints)=>{
+        const [a,b,c]=sourcePoints;
+        const [p,q,r]=targetPoints;
+        const determinant=(b.x-a.x)*(c.y-a.y)-(c.x-a.x)*(b.y-a.y);
+        const m11=((q.x-p.x)*(c.y-a.y)-(r.x-p.x)*(b.y-a.y))/determinant;
+        const m12=((q.y-p.y)*(c.y-a.y)-(r.y-p.y)*(b.y-a.y))/determinant;
+        const m21=((r.x-p.x)*(b.x-a.x)-(q.x-p.x)*(c.x-a.x))/determinant;
+        const m22=((r.y-p.y)*(b.x-a.x)-(q.y-p.y)*(c.x-a.x))/determinant;
+        const center={x:(p.x+q.x+r.x)/3,y:(p.y+q.y+r.y)/3};
+        const edge=point=>{
+          const dx=point.x-center.x;
+          const dy=point.y-center.y;
+          const length=Math.max(.001,Math.hypot(dx,dy));
+          return {x:point.x+dx/length*.16,y:point.y+dy/length*.16};
+        };
+        const outline=[p,q,r].map(edge);
+        context.save();
+        context.beginPath();
+        context.moveTo(outline[0].x,outline[0].y);
+        context.lineTo(outline[1].x,outline[1].y);
+        context.lineTo(outline[2].x,outline[2].y);
+        context.closePath();
+        context.clip();
+        context.transform(m11,m12,m21,m22,p.x-m11*a.x-m21*a.y,p.y-m12*a.x-m22*a.y);
+        context.drawImage(texture,0,0,64,58);
+        context.restore();
+      };
+      const drawRing=progress=>{
+        const filled=smooth(Math.max(0,Math.min(1,progress)));
+        if(filled===0)return;
+        const colorAt=order=>{
+          let x=51;
+          while(x>14&&columns[x].order<order)x--;
+          const a=columns[x];
+          const b=columns[Math.min(51,x+1)];
+          const mix=Math.max(0,Math.min(1,(order-b.order)/Math.max(.001,a.order-b.order)));
+          return 'rgb('+a.color.map((value,index)=>Math.round(b.color[index]+(value-b.color[index])*mix)).join(',')+')';
+        };
+        context.lineWidth=3.6;
+        context.lineCap='butt';
+        for(let order=0;order<filled;order+=1/100){
+          const end=Math.min(filled,order+1/100);
+          const startAngle=ringStartAngle+order*ringSpan;
+          const endAngle=ringStartAngle+end*ringSpan;
+          const gradient=context.createLinearGradient(32+Math.cos(startAngle)*17,28+Math.sin(startAngle)*17,32+Math.cos(endAngle)*17,28+Math.sin(endAngle)*17);
+          gradient.addColorStop(0,colorAt(order));
+          gradient.addColorStop(1,colorAt(end));
+          context.strokeStyle=gradient;
+          context.beginPath();
+          context.arc(32,28,17,startAngle-.012,endAngle+.012);
+          context.stroke();
+        }
+      };
+      const morphDuration=1350;
+      const rotationDuration=1000;
+      let started;
+      refreshBird.classList.add('is-liquid');
+      const draw=time=>{
+        if(currentGeneration!==generation)return;
+        if(started===undefined)started=time;
+        const elapsed=time-started;
+        const progress=Math.min(1,elapsed/morphDuration);
+        const rotation=Math.max(0,Math.min(1,(elapsed-morphDuration)/rotationDuration))*Math.PI*2;
+        context.setTransform(pixelRatio,0,0,pixelRatio,0,0);
+        context.clearRect(0,0,64,58);
+        context.save();
+        context.translate(32,28);
+        context.rotate(rotation);
+        context.translate(-32,-28);
+        for(const cell of cells){
+          if(progress>=1)continue;
+          const target=cell.map(point=>position(point,progress));
+          triangle([cell[0],cell[1],cell[2]],[target[0],target[1],target[2]]);
+          triangle([cell[0],cell[2],cell[3]],[target[0],target[2],target[3]]);
+        }
+        drawRing(progress);
+        context.restore();
+        if(elapsed<morphDuration+rotationDuration)frame=requestAnimationFrame(draw);
+        else onComplete();
+      };
+      frame=requestAnimationFrame(draw);
+    };
+    return {play,cancel};
+  };
+  const liquidRefresh=createLiquidRefresh();
   const refreshThreshold=72;
   const refreshMaxPull=260;
   let refreshTouch=null;
@@ -2362,6 +2563,7 @@ body { background:rgb(242,241,246); overflow:hidden }
     app.dataset.sidebarOpen!=='true';
   const clearRefresh=()=>{
     clearTimeout(refreshTimer);
+    liquidRefresh.cancel();
     refreshIndicator.classList.remove('is-flapping');
     noteList.removeAttribute('data-refresh-active');
     noteList.removeAttribute('data-refresh-settling');
@@ -2392,11 +2594,21 @@ body { background:rgb(242,241,246); overflow:hidden }
   };
   const finishRefresh=()=>{
     refreshFinishing=true;
-    refreshSuppressTapUntil=Date.now()+2300;
+    refreshSuppressTapUntil=Date.now()+(refreshAnimationStyle==='liquid-ring'?3400:2300);
     noteList.dataset.refreshSettling='true';
     noteList.style.setProperty('--refresh-pull',refreshThreshold+'px');
     refreshBird.style.opacity='1';
     refreshBird.style.transform='translateX(-50%) scale(1)';
+    if(refreshAnimationStyle==='liquid-ring'){
+      refreshLabel.textContent='';
+      refreshLabel.style.opacity='0';
+      liquidRefresh.play(()=>{
+        refreshLabel.textContent='已刷新';
+        refreshLabel.style.opacity='1';
+        refreshTimer=window.setTimeout(settleRefresh,750);
+      });
+      return;
+    }
     refreshLabel.textContent='已刷新';
     refreshLabel.style.opacity='1';
     refreshIndicator.classList.add('is-flapping');
@@ -2441,6 +2653,57 @@ body { background:rgb(242,241,246); overflow:hidden }
       settleRefresh();
     }else refreshTouch=null;
   },{passive:true});
+  // Desktop preview uses the same pull distance and animation as touch.
+  let refreshPointer=null;
+  const endMouseRefresh=(event,cancelled=false)=>{
+    const state=refreshPointer;
+    if(!state||(event&&event.pointerId!==state.id))return;
+    refreshPointer=null;
+    if(noteList.hasPointerCapture(state.id))noteList.releasePointerCapture(state.id);
+    noteList.removeAttribute('data-refresh-mouse-dragging');
+    if(!state.dragging)return;
+    refreshSuppressTapUntil=Date.now()+500;
+    if(!cancelled&&state.lastY-state.startY>=refreshThreshold)finishRefresh();
+    else settleRefresh();
+  };
+  noteList.addEventListener('pointerdown',event=>{
+    if(event.pointerType!=='mouse'||event.button!==0||!refreshAvailable()||refreshPointer||refreshTouch)return;
+    if(event.target.closest('button,a,input,textarea,select,[contenteditable]'))return;
+    refreshPointer={id:event.pointerId,startX:event.clientX,startY:event.clientY,lastY:event.clientY,dragging:false};
+    // Prevent native text selection and image dragging during a mouse pull.
+    event.preventDefault();
+  });
+  window.addEventListener('pointermove',event=>{
+    const state=refreshPointer;
+    if(!state||event.pointerId!==state.id)return;
+    if(!(event.buttons&1)||!refreshAvailable()){
+      endMouseRefresh(event,true);
+      return;
+    }
+    const delta=event.clientY-state.startY;
+    if(!state.dragging){
+      if(Math.abs(event.clientX-state.startX)>Math.max(4,Math.abs(delta))||delta< -4){
+        endMouseRefresh(event,true);
+        return;
+      }
+      if(delta<=4)return;
+      clearRefresh();
+      state.dragging=true;
+      noteList.dataset.refreshMouseDragging='true';
+      noteList.setPointerCapture(state.id);
+    }
+    state.lastY=event.clientY;
+    refreshSuppressTapUntil=Date.now()+500;
+    if(event.cancelable)event.preventDefault();
+    paintRefreshPull(delta);
+  },{passive:false});
+  window.addEventListener('pointerup',event=>{
+    if(refreshPointer&&event.pointerId===refreshPointer.id)refreshPointer.lastY=event.clientY;
+    endMouseRefresh(event);
+  });
+  window.addEventListener('pointercancel',event=>endMouseRefresh(event,true));
+  noteList.addEventListener('lostpointercapture',event=>endMouseRefresh(event,true));
+  window.addEventListener('blur',()=>endMouseRefresh(null,true));
   let noteCards=[...noteList.querySelectorAll(':scope > [data-note-type]')];
   const noteCardTemplate=noteCards.find(card=>card.dataset.noteType==='笔记')||noteCards[0];
   const monthHeaders=[...noteList.querySelectorAll(':scope > .n1-text-2,:scope > .n1-text-5')];
@@ -4117,7 +4380,7 @@ body { background:rgb(242,241,246); overflow:hidden }
   });
   const noteListBlocked=()=>app.dataset.menuOpen==='true'||app.dataset.filterOpen==='true'||
     app.dataset.sidebarOpen==='true'||app.dataset.handwriteOpen==='true'||
-    refreshTouch?.dragging||refreshFinishing||Date.now()<refreshSuppressTapUntil;
+    refreshTouch?.dragging||refreshPointer?.dragging||refreshFinishing||Date.now()<refreshSuppressTapUntil;
   const openNoteCard=card=>{
     if(!card||!isOpenableNote(card)||noteListBlocked())return;
     openHandwrite(true,card);
