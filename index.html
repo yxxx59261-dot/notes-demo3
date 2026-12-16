@@ -314,6 +314,7 @@ body { background:rgb(242,241,246); overflow:hidden }
 #note-1 .note-list[data-refresh-settling="true"] { transition:padding-top 300ms cubic-bezier(.2,.8,.2,1); }
 #note-1 .note-refresh-indicator { position:absolute; top:calc((var(--refresh-pull, 0px) - 72px) / 2); left:0; right:0; height:72px; opacity:0; pointer-events:none; z-index:3; }
 #note-1 .note-list[data-refresh-settling="true"] .note-refresh-indicator { transition:top 300ms cubic-bezier(.2,.8,.2,1); }
+#note-1 .note-list[data-refresh-loading="true"] .note-refresh-indicator { top:var(--refresh-rest-top, 18px); }
 #note-1 .note-list[data-refresh-active="true"] .note-refresh-indicator { opacity:1; }
 #note-1 .note-refresh-ring { position:absolute; top:0; left:50%; width:64px; height:58px; opacity:0; transform:translateX(-50%); }
 #note-1 .note-refresh-ring svg { display:block; width:64px; height:58px; }
@@ -2327,7 +2328,26 @@ body { background:rgb(242,241,246); overflow:hidden }
   const options=document.getElementById('sort-options');
   const sortItems=[...options.querySelectorAll('.sort-option')];
   const noteList=app.querySelector('.note-list');
-  const refreshRingSvg="<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" fill=\"none\" version=\"1.1\" width=\"64\" height=\"58\" viewBox=\"0 0 64 58\"><defs><clipPath id=\"master_svg0_3268_80069\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"58\" rx=\"0\"/></clipPath><filter id=\"master_svg1_3268_79745\" filterUnits=\"objectBoundingBox\" color-interpolation-filters=\"sRGB\" x=\"-0.5263157894736842\" y=\"-0.42105263157894735\" width=\"2.0526315789473686\" height=\"2.0526315789473686\"><feFlood flood-opacity=\"0\" result=\"BackgroundImageFix\"/><feColorMatrix in=\"SourceAlpha\" type=\"matrix\" values=\"0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0\"/><feOffset dy=\"4\" dx=\"0\"/><feGaussianBlur stdDeviation=\"5\"/><feColorMatrix type=\"matrix\" values=\"0 0 0 0 0.863095223903656 0 0 0 0 0.863095223903656 0 0 0 0 0.863095223903656 0 0 0 0.30000001192092896 0\"/><feBlend mode=\"normal\" in2=\"BackgroundImageFix\" result=\"effect1_dropShadow\"/><feBlend mode=\"normal\" in=\"SourceGraphic\" in2=\"effect1_dropShadow\" result=\"shape\"/></filter><clipPath id=\"master_svg2_3268_35182\"><rect x=\"22\" y=\"19\" width=\"20\" height=\"20\" rx=\"0\"/></clipPath></defs><g clip-path=\"url(#master_svg0_3268_80069)\"><ellipse cx=\"32\" cy=\"29\" rx=\"19\" ry=\"19\" fill=\"#F6F8FF\" fill-opacity=\"0.800000011920929\" filter=\"url(#master_svg1_3268_79745)\"/><g class=\"note-refresh-ring-rotation\"><circle cx=\"32\" cy=\"29\" r=\"8.94736825\" fill=\"none\" stroke=\"#BFCFFF\" stroke-width=\"2.1052635\"/><circle class=\"note-refresh-ring-progress\" cx=\"32\" cy=\"29\" r=\"8.94736825\" fill=\"none\" stroke=\"#698EFF\" stroke-width=\"2.1052635\" stroke-linecap=\"round\" pathLength=\"1\" stroke-dasharray=\"0 1\" transform=\"rotate(-45 32 29)\" visibility=\"hidden\"/></g></g></svg>";
+  const refreshRingSvg=`<svg xmlns="http://www.w3.org/2000/svg" fill="none" width="64" height="58" viewBox="0 0 64 58">
+    <defs>
+      <clipPath id="note-refresh-ring-clip"><rect width="64" height="58"/></clipPath>
+      <filter id="note-refresh-ring-shadow" filterUnits="objectBoundingBox" color-interpolation-filters="sRGB" x="-0.5263157894736842" y="-0.42105263157894735" width="2.0526315789473686" height="2.0526315789473686">
+        <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+        <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0"/>
+        <feOffset dy="4"/><feGaussianBlur stdDeviation="5"/>
+        <feColorMatrix type="matrix" values="0 0 0 0 0.648809552192688 0 0 0 0 0.648809552192688 0 0 0 0 0.648809552192688 0 0 0 0.30000001192092896 0"/>
+        <feBlend in2="BackgroundImageFix" result="effect1_dropShadow"/>
+        <feBlend in="SourceGraphic" in2="effect1_dropShadow" result="shape"/>
+      </filter>
+    </defs>
+    <g clip-path="url(#note-refresh-ring-clip)">
+      <ellipse cx="32" cy="29" rx="19" ry="19" fill="#F6F8FF" fill-opacity="0.800000011920929" filter="url(#note-refresh-ring-shadow)"/>
+      <g class="note-refresh-ring-rotation">
+        <circle cx="32" cy="29" r="10.5" fill="none" stroke="#E4EBFF" stroke-width="3"/>
+        <circle class="note-refresh-ring-progress" cx="32" cy="29" r="10.5" fill="none" stroke="#698EFF" stroke-width="3" stroke-linecap="round" pathLength="1" stroke-dasharray="0 1" transform="rotate(-45 32 29)" visibility="hidden"/>
+      </g>
+    </g>
+  </svg>`;
   const refreshIndicator=document.createElement('div');
   refreshIndicator.className='note-refresh-indicator';
   refreshIndicator.innerHTML='<div class="note-refresh-ring" aria-hidden="true">'+refreshRingSvg+'</div>';
@@ -2386,7 +2406,9 @@ body { background:rgb(242,241,246); overflow:hidden }
     ringRefresh.cancel();
     noteList.removeAttribute('data-refresh-active');
     noteList.removeAttribute('data-refresh-settling');
+    noteList.removeAttribute('data-refresh-loading');
     noteList.style.removeProperty('--refresh-pull');
+    noteList.style.removeProperty('--refresh-rest-top');
     refreshRing.style.removeProperty('opacity');
     refreshFinishing=false;
   };
@@ -2408,8 +2430,14 @@ body { background:rgb(242,241,246); overflow:hidden }
   const finishRefresh=()=>{
     refreshFinishing=true;
     refreshSuppressTapUntil=Date.now()+3400;
+    const pull=parseFloat(noteList.style.getPropertyValue('--refresh-pull'))||0;
+    const firstNote=[...noteList.children].find(child=>child.hasAttribute('data-note-type')&&child.offsetHeight>0);
+    // The design places the loading disk 6px over the first note card.
+    const restTop=firstNote?Math.max(0,firstNote.offsetTop-pull-42):18;
+    noteList.style.setProperty('--refresh-rest-top',restTop+'px');
     noteList.dataset.refreshSettling='true';
-    noteList.style.setProperty('--refresh-pull',refreshThreshold+'px');
+    noteList.dataset.refreshLoading='true';
+    noteList.style.setProperty('--refresh-pull','0px');
     refreshRing.style.opacity='1';
     ringRefresh.play(()=>{
       refreshTimer=window.setTimeout(settleRefresh,500);
