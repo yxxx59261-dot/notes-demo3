@@ -2373,7 +2373,7 @@ body { background:rgb(242,241,246); overflow:hidden }
     const play=onComplete=>{
       cancel();
       const currentGeneration=generation;
-      const rotationDuration=2550;
+      const rotationDuration=4500;
       let started;
       setRefreshProgress(1/8);
       const draw=time=>{
@@ -2390,6 +2390,28 @@ body { background:rgb(242,241,246); overflow:hidden }
     return {play,cancel};
   };
   const ringRefresh=createRingRefresh();
+  // Cap forward fill speed on quick pulls; follow the finger immediately on reversal.
+  let fillFrame=0, fillTime=0, fillValue=0, fillTarget=0;
+  const stopFill=()=>{
+    cancelAnimationFrame(fillFrame);
+    fillFrame=fillTime=fillValue=fillTarget=0;
+  };
+  const drawFill=()=>{
+    const time=performance.now();
+    fillFrame=0;
+    fillValue=Math.min(fillTarget,fillValue+Math.max(0,time-fillTime)/350);
+    fillTime=time;
+    setRefreshProgress(fillValue);
+    if(fillValue<fillTarget)fillFrame=requestAnimationFrame(drawFill);
+    else if(refreshFinishing)refreshTimer=window.setTimeout(startRefreshSpin,60);
+  };
+  const updateFill=target=>{
+    fillTarget=target;
+    if(!fillFrame){
+      if(!fillTime)fillTime=performance.now();
+      fillFrame=requestAnimationFrame(drawFill);
+    }
+  };
   const refreshThreshold=72;
   const refreshMaxPull=260;
   let refreshTouch=null;
@@ -2403,6 +2425,7 @@ body { background:rgb(242,241,246); overflow:hidden }
     app.dataset.sidebarOpen!=='true';
   const clearRefresh=()=>{
     clearTimeout(refreshTimer);
+    stopFill();
     ringRefresh.cancel();
     noteList.removeAttribute('data-refresh-active');
     noteList.removeAttribute('data-refresh-settling');
@@ -2419,9 +2442,10 @@ body { background:rgb(242,241,246); overflow:hidden }
     noteList.removeAttribute('data-refresh-settling');
     noteList.style.setProperty('--refresh-pull',pull+'px');
     refreshRing.style.opacity='1';
-    setRefreshProgress(progress);
+    updateFill(progress);
   };
   const settleRefresh=()=>{
+    stopFill();
     noteList.dataset.refreshSettling='true';
     noteList.style.setProperty('--refresh-pull','0px');
     refreshRing.style.opacity='0';
@@ -2439,6 +2463,11 @@ body { background:rgb(242,241,246); overflow:hidden }
     noteList.dataset.refreshLoading='true';
     noteList.style.setProperty('--refresh-pull','0px');
     refreshRing.style.opacity='1';
+    if(fillValue<1)updateFill(1);
+    else startRefreshSpin();
+  };
+  const startRefreshSpin=()=>{
+    stopFill();
     ringRefresh.play(()=>{
       refreshTimer=window.setTimeout(settleRefresh,500);
     });
