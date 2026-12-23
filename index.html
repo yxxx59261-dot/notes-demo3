@@ -2341,10 +2341,10 @@ body { background:rgb(242,241,246); overflow:hidden }
       </filter>
     </defs>
     <g clip-path="url(#note-refresh-ring-clip)">
-      <ellipse cx="32" cy="29" rx="19" ry="19" fill="#F6F8FF" fill-opacity="0.800000011920929" filter="url(#note-refresh-ring-shadow)"/>
+      <ellipse cx="32" cy="29" rx="19" ry="19" fill="#FFFFFF" fill-opacity="0.800000011920929" filter="url(#note-refresh-ring-shadow)"/>
       <g class="note-refresh-ring-rotation">
-        <circle cx="32" cy="29" r="10.5" fill="none" stroke="#E4EBFF" stroke-width="3"/>
-        <circle class="note-refresh-ring-progress" cx="32" cy="29" r="10.5" fill="none" stroke="#698EFF" stroke-width="3" stroke-linecap="round" pathLength="1" stroke-dasharray="0 1" transform="rotate(-45 32 29)" visibility="hidden"/>
+        <circle cx="32" cy="29" r="11" fill="none" stroke="#E4EBFF" stroke-width="2"/>
+        <circle class="note-refresh-ring-progress" cx="32" cy="29" r="11" fill="none" stroke="#698EFF" stroke-width="2" stroke-linecap="round" pathLength="1" stroke-dasharray="0 1" transform="rotate(-45 32 29)" visibility="hidden"/>
       </g>
     </g>
   </svg>`;
@@ -2380,7 +2380,13 @@ body { background:rgb(242,241,246); overflow:hidden }
         if(currentGeneration!==generation)return;
         if(started===undefined)started=time;
         const progress=Math.max(0,Math.min(1,(time-started)/rotationDuration));
-        const rotation=progress*progress*(3-2*progress)*1080;
+        const eased=progress*progress*(3-2*progress);
+        const rotation=eased*1080;
+        // Give the loading segment a gentle breathing rhythm while it spins.
+        // This only affects the post-release loading animation; pull fill stays unchanged.
+        const breath=0.08+0.40*(0.5+0.5*Math.sin(progress*Math.PI*6-0.8));
+        refreshRingProgress.setAttribute('stroke-dasharray',breath+' 1');
+        refreshRingProgress.setAttribute('visibility','visible');
         refreshRingRotation.setAttribute('transform','rotate('+rotation+' 32 29)');
         if(progress<1)frame=requestAnimationFrame(draw);
         else onComplete();
