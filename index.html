@@ -2373,29 +2373,48 @@ body { background:rgb(242,241,246); overflow:hidden }
     const play=onComplete=>{
       cancel();
       const currentGeneration=generation;
-      const rotationDuration=5600;
+      const fillDuration=2520;
+      const shrinkDuration=fillDuration;
+      const refillDuration=1792;
       let started;
       setRefreshProgress(1/8);
       const draw=time=>{
         if(currentGeneration!==generation)return;
         if(started===undefined)started=time;
-        const progress=Math.max(0,Math.min(1,(time-started)/rotationDuration));
-        const eased=progress*progress*(3-2*progress);
-        const rotation=eased*1080;
-        // Test sequence: fill to a full ring, collapse from the fixed join point
-        // into a dot, then grow from that same point back to a full ring.
+        const elapsed=Math.max(0,time-started);
+        // Keep the first and last phases at their existing speeds, and give
+        // the shrinking phase the same duration as the first fill.
+        const progress=elapsed<fillDuration
+          ? elapsed/fillDuration*0.45
+          : elapsed<fillDuration+shrinkDuration
+            ? 0.45+(elapsed-fillDuration)/shrinkDuration*0.23
+            : Math.min(1,0.68+(elapsed-fillDuration-shrinkDuration)/refillDuration*0.32);
+        // Fill, let the trailing end catch up, then fill again.
+        // Both ends keep moving in the same direction throughout.
         const smoothstep=value=>value*value*(3-2*value);
+        const fillEnd=0.45;
+        const shrinkEnd=0.68;
+        const joinRotation=smoothstep(fillEnd)*1080;
+        const baseRotation=progress<fillEnd
+          ? smoothstep(progress/fillEnd)*joinRotation
+          : joinRotation+smoothstep((progress-fillEnd)/(1-fillEnd))*joinRotation*2;
         let segment;
-        if(progress<0.45){
-          const phase=smoothstep(progress/0.45);
+        let tailAdvance=0;
+        if(progress<fillEnd){
+          const phase=smoothstep(progress/fillEnd);
           segment=0.08+0.92*phase;
-        }else if(progress<0.68){
-          const phase=smoothstep((progress-0.45)/0.23);
+        }else if(progress<shrinkEnd){
+          const phase=smoothstep((progress-fillEnd)/(shrinkEnd-fillEnd));
           segment=1-0.988*phase;
+          // Advance the tail by the amount removed from the arc so the head
+          // keeps moving forward instead of retreating as the length shrinks.
+          tailAdvance=360*(1-segment);
         }else{
-          const phase=smoothstep((progress-0.68)/0.32);
+          const phase=smoothstep((progress-shrinkEnd)/(1-shrinkEnd));
           segment=0.012+0.988*phase;
+          tailAdvance=360*0.988;
         }
+        const rotation=baseRotation+tailAdvance;
         refreshRingProgress.setAttribute('stroke-dasharray',segment+' 1');
         refreshRingProgress.setAttribute('visibility','visible');
         refreshRingRotation.setAttribute('transform','rotate('+rotation+' 32 29)');
