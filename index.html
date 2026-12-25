@@ -316,7 +316,8 @@ body { background:rgb(242,241,246); overflow:hidden }
 #note-1 .note-list[data-refresh-settling="true"] .note-refresh-indicator { transition:top 300ms cubic-bezier(.2,.8,.2,1); }
 #note-1 .note-list[data-refresh-loading="true"] .note-refresh-indicator { top:var(--refresh-rest-top, 18px); }
 #note-1 .note-list[data-refresh-active="true"] .note-refresh-indicator { opacity:1; }
-#note-1 .note-refresh-ring { position:absolute; top:0; left:50%; width:64px; height:58px; opacity:0; transform:translateX(-50%); }
+#note-1 .note-refresh-ring { position:absolute; top:0; left:50%; width:64px; height:58px; opacity:0; transform:translateX(-50%) scale(1); transform-origin:50% 50%; }
+#note-1 .note-list[data-refresh-disappearing="true"] .note-refresh-ring { transform:translateX(-50%) scale(0); transition:transform 280ms cubic-bezier(.4,0,.6,1); }
 #note-1 .note-refresh-ring svg { display:block; width:64px; height:58px; }
 .n1-screen-1::after { content:""; display:block; position:absolute; left:0; right:0; bottom:0; height:20px; background:#fff; z-index:13; pointer-events:none; }
 .note-list::-webkit-scrollbar { display:none }
@@ -2376,12 +2377,35 @@ body { background:rgb(242,241,246); overflow:hidden }
       const fillDuration=2520;
       const shrinkDuration=fillDuration;
       const refillDuration=1792;
+      const duration=fillDuration+shrinkDuration+refillDuration;
+      const smoothstep=value=>value*value*(3-2*value);
+      const joinRotation=smoothstep(0.45)*1080;
+      // Match the first fill's leading-edge travel and easing when the tail
+      // catches up during the second phase.
+      const fillSweep=joinRotation+360*0.92;
+      const shrinkFinish=fillDuration+shrinkDuration;
+      const rotationAt=elapsed=>{
+        if(elapsed<fillDuration)return joinRotation*smoothstep(elapsed/fillDuration);
+        if(elapsed<shrinkFinish)return joinRotation+fillSweep*smoothstep((elapsed-fillDuration)/shrinkDuration);
+        return joinRotation+fillSweep+joinRotation*smoothstep(Math.min(1,(elapsed-shrinkFinish)/refillDuration));
+      };
+      // Join the last two rotations with matching velocities, avoiding a stop
+      // at the small dot while preserving their start and end angles.
+      const blendDuration=160;
+      const blendStart=shrinkFinish-blendDuration;
+      const blendEnd=shrinkFinish+blendDuration;
+      const blendFrom=rotationAt(blendStart);
+      const blendTo=rotationAt(blendEnd);
+      const shrinkPhase=1-blendDuration/shrinkDuration;
+      const refillPhase=blendDuration/refillDuration;
+      const blendFromSlope=fillSweep*6*shrinkPhase*(1-shrinkPhase)/shrinkDuration;
+      const blendToSlope=joinRotation*6*refillPhase*(1-refillPhase)/refillDuration;
       let started;
       setRefreshProgress(1/8);
       const draw=time=>{
         if(currentGeneration!==generation)return;
         if(started===undefined)started=time;
-        const elapsed=Math.max(0,time-started);
+        const elapsed=Math.min(duration,Math.max(0,time-started));
         // Keep the first and last phases at their existing speeds, and give
         // the shrinking phase the same duration as the first fill.
         const progress=elapsed<fillDuration
@@ -2391,30 +2415,28 @@ body { background:rgb(242,241,246); overflow:hidden }
             : Math.min(1,0.68+(elapsed-fillDuration-shrinkDuration)/refillDuration*0.32);
         // Fill, let the trailing end catch up, then fill again.
         // Both ends keep moving in the same direction throughout.
-        const smoothstep=value=>value*value*(3-2*value);
         const fillEnd=0.45;
         const shrinkEnd=0.68;
-        const joinRotation=smoothstep(fillEnd)*1080;
-        const baseRotation=progress<fillEnd
-          ? smoothstep(progress/fillEnd)*joinRotation
-          : joinRotation+smoothstep((progress-fillEnd)/(1-fillEnd))*joinRotation*2;
         let segment;
-        let tailAdvance=0;
         if(progress<fillEnd){
           const phase=smoothstep(progress/fillEnd);
           segment=0.08+0.92*phase;
         }else if(progress<shrinkEnd){
           const phase=smoothstep((progress-fillEnd)/(shrinkEnd-fillEnd));
           segment=1-0.988*phase;
-          // Advance the tail by the amount removed from the arc so the head
-          // keeps moving forward instead of retreating as the length shrinks.
-          tailAdvance=360*(1-segment);
         }else{
           const phase=smoothstep((progress-shrinkEnd)/(1-shrinkEnd));
           segment=0.012+0.988*phase;
-          tailAdvance=360*0.988;
         }
-        const rotation=baseRotation+tailAdvance;
+        let rotation=rotationAt(elapsed);
+        if(elapsed>blendStart&&elapsed<blendEnd){
+          const u=(elapsed-blendStart)/(blendEnd-blendStart);
+          const u2=u*u,u3=u2*u;
+          rotation=(2*u3-3*u2+1)*blendFrom
+            +(u3-2*u2+u)*(blendEnd-blendStart)*blendFromSlope
+            +(-2*u3+3*u2)*blendTo
+            +(u3-u2)*(blendEnd-blendStart)*blendToSlope;
+        }
         refreshRingProgress.setAttribute('stroke-dasharray',segment+' 1');
         refreshRingProgress.setAttribute('visibility','visible');
         refreshRingRotation.setAttribute('transform','rotate('+rotation+' 32 29)');
@@ -2469,6 +2491,7 @@ body { background:rgb(242,241,246); overflow:hidden }
     noteList.style.removeProperty('--refresh-pull');
     noteList.style.removeProperty('--refresh-rest-top');
     refreshRing.style.removeProperty('opacity');
+    noteList.removeAttribute('data-refresh-disappearing');
     refreshFinishing=false;
   };
   const paintRefreshPull=distance=>{
@@ -2484,7 +2507,11 @@ body { background:rgb(242,241,246); overflow:hidden }
     stopFill();
     noteList.dataset.refreshSettling='true';
     noteList.style.setProperty('--refresh-pull','0px');
-    refreshRing.style.opacity='0';
+    if(noteList.dataset.refreshLoading==='true'){
+      noteList.dataset.refreshDisappearing='true';
+    }else{
+      refreshRing.style.opacity='0';
+    }
     refreshTimer=window.setTimeout(clearRefresh,320);
   };
   const finishRefresh=()=>{
