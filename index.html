@@ -717,9 +717,9 @@ body { background:rgb(242,241,246); overflow:hidden }
 /* Move every visible home element by the drawer width, keeping the original layout. */
 #note-1 { --home-sidebar-width:325px; --home-sidebar-duration:380ms; --home-sidebar-easing:cubic-bezier(.22,1,.36,1); }
 #note-1 > :is(.n1-navigation-1,.note-list,.n1-tabs-1,.n1-layer-20,.n1-surface-3),
-#note-1::after { transition:translate var(--home-sidebar-duration) var(--home-sidebar-easing); }
+#note-1::after { transform:translateX(0); transition:transform var(--home-sidebar-duration) var(--home-sidebar-easing); }
 #note-1[data-sidebar-open="true"] > :is(.n1-navigation-1,.note-list,.n1-tabs-1,.n1-layer-20,.n1-surface-3),
-#note-1[data-sidebar-open="true"]::after { translate:var(--home-sidebar-width) 0; }
+#note-1[data-sidebar-open="true"]::after { transform:translateX(var(--home-sidebar-width)); }
 .home-sidebar-layer { position:absolute; inset:0; z-index:70; visibility:hidden; pointer-events:none; transition:visibility 0s var(--home-sidebar-duration); }
 .home-sidebar-backdrop { position:absolute; inset:2px 0 0; width:100%; padding:0; border:0; appearance:none; background:transparent; touch-action:none; -webkit-tap-highlight-color:transparent; }
 .home-sidebar-panel { position:absolute; left:0; top:2px; bottom:0; width:var(--home-sidebar-width); max-width:calc(100% - 50px); background:#F7F7F7; display:flex; flex-direction:column; padding:55.81px 15px 33.41px; color:#1A1A1A; touch-action:pan-y; transform:translateX(-100%); transition:transform var(--home-sidebar-duration) var(--home-sidebar-easing); }
